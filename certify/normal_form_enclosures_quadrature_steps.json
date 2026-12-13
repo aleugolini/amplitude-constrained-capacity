@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "name": "normal_form_enclosures_quadrature",
+  "started": "2026-11-28 15:23:45",
+  "python": "3.12.7",
+  "python_flint": "0.9.0",
+  "prec_bits": 128,
+  "sources_sha256": {
+   "quadrature_two_point.py": "e769d5f9a9276a567f5cef1fdf769811ce559858ea2bec2c4c38c7ee0ace9202",
+   "quadrature_two_ring.py": "badd04500a024d7d94fe3ffe667c50870bfbf8219284dd1603754d70096e5501",
+   "kkt_arb.py": "26100a1af68ae5c59eaf460063ef0b2e9f8767acf2bb079034264cb5db227f66",
+   "certio.py": "2f19919f37515b486c20c5b4b0e30fb8e97c8b3f1034ef8b653b04657e3b0858",
+   "normal_form_enclosures_quadrature.py": "b56e641c8166ce4f2ef5b994b4b6ca2d67ae94a92c0da51e88c7cce9e0176ad4"
+  },
+  "status": "complete",
+  "run_id": "a12f46189d324ff0beb525e63eda2ca9",
+  "prerequisites": {
+   "quadrature_single_ring": {
+    "file": "quadrature_single_ring.txt",
+    "sha256": "0b3e7cf6ee4ae7d25027f73aba41f182671496439bb5f11ad95ab40b1bfbbdc5",
+    "final": {
+     "status": "complete",
+     "run_id": "18d8c0590450442981bba40afef11360",
+     "R2": "[2.45338995796959123618948018343 +/- 2.58e-30]"
+    },
+    "producer": {
+     "name": "quadrature_single_ring",
+     "started": "2026-11-26 14:16:42",
+     "prec_bits": 128,
+     "sources_sha256": {
+      "quadrature_single_ring.py": "4b4c9c2acdef4f670f1c15ce96a3588a16860ce34495af5a4d362243c170f52b",
+      "certio.py": "2f19919f37515b486c20c5b4b0e30fb8e97c8b3f1034ef8b653b04657e3b0858"
+     },
+     "run_id": "18d8c0590450442981bba40afef11360"
+    }
+   },
+   "quadrature_two_point": {
+    "file": "quadrature_two_point.txt",
+    "sha256": "16de89b9e5d838d0770ce549061c21e3395f047689b94481a230b9b1e1f3c051",
+    "final": {
+     "status": "complete",
+     "run_id": "2ea9341636f9488ab3a8dc5e6619773b",
+     "R3": "[3.42034844429983938119006525690 +/- 2.07e-30]",
+     "p0_R3": "[0.092024751812051650264 +/- 4.93e-22]"
+    },
+    "producer": {
+     "name": "quadrature_two_point",
+     "started": "2026-11-26 14:16:49",
+     "prec_bits": 80,
+     "sources_sha256": {
+      "quadrature_two_point.py": "e769d5f9a9276a567f5cef1fdf769811ce559858ea2bec2c4c38c7ee0ace9202",
+      "certio.py": "2f19919f37515b486c20c5b4b0e30fb8e97c8b3f1034ef8b653b04657e3b0858",
+      "quadrature_single_ring.py": "4b4c9c2acdef4f670f1c15ce96a3588a16860ce34495af5a4d362243c170f52b",
+      "quadrature_single_ring.txt": "0b3e7cf6ee4ae7d25027f73aba41f182671496439bb5f11ad95ab40b1bfbbdc5"
+     },
+     "run_id": "2ea9341636f9488ab3a8dc5e6619773b"
+    }
+   },
+   "quadrature_two_ring": {
+    "file": "quadrature_two_ring.txt",
+    "sha256": "ae324cac04322d0128b13129be85c45a8a858600449f3776450a1e5bb17e838d",
+    "final": {
+     "status": "complete",
+     "run_id": "41aa998e13fc4ecb8b26601ca026da2f",
+     "R3_certificate": "16de89b9e5d838d0770ce549061c21e3395f047689b94481a230b9b1e1f3c051",
+     "R4": "[4.71665388913034723806955573 +/- 5.88e-27]",
+     "a_R4": "[1.86939870320996449500411889494 +/- 2.67e-30]",
+     "X": "[1.87 +/- 1.61e-3]",
+     "Xbox": [
+      [
+       "356219053271894824531765*2^-76",
+       "356541530322534340441909*2^-76"
+      ],
+      [
+       "1007120041518210431551881*2^-82",
+       "1009306392985815196862857*2^-82"
+      ]
+     ],
+     "a_cond": 1.8683987032097609,
+     "root_up": 1.8693987032099646
+    },
+    "producer": {
+     "name": "quadrature_two_ring",
+     "started": "2026-11-27 12:08:34",
+     "prec_bits": 80,
+     "sources_sha256": {
+      "quadrature_two_ring.py": "badd04500a024d7d94fe3ffe667c50870bfbf8219284dd1603754d70096e5501",
+      "quadrature_two_point.py": "e769d5f9a9276a567f5cef1fdf769811ce559858ea2bec2c4c38c7ee0ace9202",
+      "five_point_continuation.py": "9b0852a33bd8bd4c91294d0df3bceacd547885d3e57e5b884c5675e0c14466ad",
+      "certio.py": "2f19919f37515b486c20c5b4b0e30fb8e97c8b3f1034ef8b653b04657e3b0858"
+     },
+     "run_id": "41aa998e13fc4ecb8b26601ca026da2f"
+    }
+   }
+  },
+  "R2": {
+   "type": "appearance",
+   "G0'": "[0.975619208696596125128375574 +/- 3.91e-28]",
+   "sigma0": "[5.2519107929504549100504234164 +/- 9.85e-29]",
+   "m0'": "[0.1857646192327090141223784846 +/- 4.26e-29]",
+   "jump C''": "[0.1812355308196400499959889243 +/- 7.76e-29]",
+   "C'": "[0.451412515597880825 +/- 7.30e-19]"
+  },
+  "R3": {
+   "type": "opening",
+   "H'": "[0.3909589839607157258 +/- 1.60e-20]",
+   "g4(0)": "[-0.32195520545465851310 +/- 7.63e-21]",
+   "sigma_u": "[0.1248756422524884729 +/- 5.12e-20]",
+   "(c^2)'": "[3.130786572214204953 +/- 5.58e-19]",
+   "jump C''": "[0.05631956853651061965 +/- 8.98e-21]",
+   "C'": "[0.37164450662393771 +/- 5.49e-18]"
+  },
+  "R4": {
+   "type": "appearance",
+   "G0'": "[0.13776294413283207229653 +/- 3.26e-24]",
+   "sigma0": "[1.4882222808512040691283 +/- 2.78e-23]",
+   "m0'": "[0.09256879560628344900344 +/- 5.88e-24]",
+   "jump C''": "[0.012752549817551977783564 +/- 4.52e-25]",
+   "C'": "[0.3004630371232336443203865 +/- 5.98e-26]"
+  }
+ },
+ "steps": []
+}

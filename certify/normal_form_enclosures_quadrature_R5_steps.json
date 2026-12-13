@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "name": "normal_form_enclosures_quadrature_R5",
+  "started": "2026-11-30 10:18:17",
+  "python": "3.12.7",
+  "python_flint": "0.9.0",
+  "prec_bits": 128,
+  "sources_sha256": {
+   "quadrature_three_component.py": "48a18526927938961ff738233fbd910d02801f2dfa2c68fc4ffc51a39a38c0e6",
+   "quadrature_two_ring.py": "badd04500a024d7d94fe3ffe667c50870bfbf8219284dd1603754d70096e5501",
+   "quadrature_two_point.py": "e769d5f9a9276a567f5cef1fdf769811ce559858ea2bec2c4c38c7ee0ace9202",
+   "kkt_arb.py": "26100a1af68ae5c59eaf460063ef0b2e9f8767acf2bb079034264cb5db227f66",
+   "certio.py": "2f19919f37515b486c20c5b4b0e30fb8e97c8b3f1034ef8b653b04657e3b0858",
+   "normal_form_enclosures_quadrature_R5.py": "1056586459c10fb138fa589f50bbe77ac90d0ad83c15a0ef7ba21b8f32152621"
+  },
+  "status": "complete",
+  "run_id": "27953a3676c34dc0985a1d4be33254f2",
+  "prerequisites": {
+   "quadrature_three_component": {
+    "file": "quadrature_three_component.txt",
+    "sha256": "da2a15f3ff65301a6e157feaf99bdd71d6658b02bf206d74ab23dcfb49713297",
+    "final": {
+     "status": "complete",
+     "run_id": "0f47dfeb4d4048d7ae565547b61f99f2",
+     "R5": "[5.60509384702456373311788959619 +/- 7.70e-31]",
+     "q_R5": "[0.2404571837221316512179605 +/- 8.86e-27]",
+     "a_R5": "[2.771844115698538297082723 +/- 2.68e-25]",
+     "p0_R5": "[0.03437265487060247059670413 +/- 9.33e-28]",
+     "p_switch": 0.01,
+     "n_p": 17,
+     "n_R": 79,
+     "R_start": 4.847094816103808,
+     "R_cond": 5.604993847024476,
+     "R_end": 5.605093847024564,
+     "X": "[5.605 +/- 1.94e-4]",
+     "Xbox": [
+      [
+       "290689215773381203546203*2^-80",
+       "290700580053625746968667*2^-80"
+      ],
+      [
+       "837713270832407012869333*2^-78",
+       "837763688875014201705685*2^-78"
+      ],
+      [
+       "664830301340204642051181*2^-84",
+       "664897377436559111070829*2^-84"
+      ]
+     ]
+    },
+    "producer": {
+     "name": "quadrature_three_component",
+     "started": "2026-11-29 17:10:30",
+     "prec_bits": 80,
+     "sources_sha256": {
+      "quadrature_three_component.py": "48a18526927938961ff738233fbd910d02801f2dfa2c68fc4ffc51a39a38c0e6",
+      "quadrature_two_ring.py": "badd04500a024d7d94fe3ffe667c50870bfbf8219284dd1603754d70096e5501",
+      "quadrature_two_point.py": "e769d5f9a9276a567f5cef1fdf769811ce559858ea2bec2c4c38c7ee0ace9202",
+      "five_point_continuation.py": "9b0852a33bd8bd4c91294d0df3bceacd547885d3e57e5b884c5675e0c14466ad",
+      "kkt_arb.py": "26100a1af68ae5c59eaf460063ef0b2e9f8767acf2bb079034264cb5db227f66",
+      "normal_form_enclosures_quadrature.py": "b56e641c8166ce4f2ef5b994b4b6ca2d67ae94a92c0da51e88c7cce9e0176ad4",
+      "certio.py": "2f19919f37515b486c20c5b4b0e30fb8e97c8b3f1034ef8b653b04657e3b0858"
+     },
+     "run_id": "0f47dfeb4d4048d7ae565547b61f99f2"
+    }
+   }
+  },
+  "R5": {
+   "type": "opening",
+   "H'": "[0.07950781387582353870312 +/- 4.95e-24]",
+   "g4(0)": "[-0.039129789462272414798832 +/- 2.48e-25]",
+   "sigma_u": "[0.021262119224248414179639 +/- 5.84e-25]",
+   "(c^2)'": "[3.739411534535501006202 +/- 1.61e-22]",
+   "jump C''": "[0.005109708880717885534167 +/- 6.91e-25]",
+   "C'": "[0.2649252581009478609697175 +/- 3.94e-26]"
+  }
+ },
+ "steps": []
+}

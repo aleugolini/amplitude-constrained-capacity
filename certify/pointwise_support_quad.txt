@@ -1,0 +1,49 @@
+# {"name": "pointwise_support_quad", "started": "2026-12-11 09:09:02", "python": "3.12.7", "python_flint": "0.9.0", "prec_bits": 128, "sources_sha256": {"pointwise_support_quad.py": "207569e32c71c1baba3a849188d4bffea52a16f113a8b723f5e1224143d5edee", "ring_mix_arb.py": "0d3df2da05b36ca55d03bb42302ffb7bb6ddeb65cd0ae8ed98927b2580bca12c", "capacity_gap.py": "55a4babffc3aed91ff9d7fe9c943dcc5de4964d5dcfb58badb2af600711124f7", "kkt_arb.py": "26100a1af68ae5c59eaf460063ef0b2e9f8767acf2bb079034264cb5db227f66", "quadrature_two_point.py": "e769d5f9a9276a567f5cef1fdf769811ce559858ea2bec2c4c38c7ee0ace9202", "quadrature_two_ring.py": "badd04500a024d7d94fe3ffe667c50870bfbf8219284dd1603754d70096e5501", "five_point_continuation.py": "9b0852a33bd8bd4c91294d0df3bceacd547885d3e57e5b884c5675e0c14466ad", "four_point_continuation.py": "56de285c9510d3ff07b7059f77fe14a58b6d2ed7da247f861d17a994c265035c", "certio.py": "2f19919f37515b486c20c5b4b0e30fb8e97c8b3f1034ef8b653b04657e3b0858"}, "status": "running", "run_id": "1a466c9c92f141888b73b4d2ddc4c233", "workers": 8, "precs": [128, 192], "inputs": "../runs/gapcert_20261204/inputs_quad.json", "inputs_sha256": "d835eba3d879dbc4faad63136c9c62925d34662658e54db03f10ba59d58ad2fc", "degree": 9, "only": null}
+44 records from inputs_quad.json, precisions [128, 192], 8 workers
+  record  0 SNR 4 dB: 1 rings proved at 128 bits, 9 cells, 11 nodes, 6 s
+  record  1 SNR 4.5 dB: 1 rings proved at 128 bits, 10 cells, 12 nodes, 6 s
+  record  2 SNR 5 dB: 2 rings proved at 128 bits, 9 cells, 12 nodes, 7 s
+  record  3 SNR 5.5 dB: 2 rings proved at 128 bits, 10 cells, 13 nodes, 13 s
+  record  4 SNR 6 dB: 2 rings proved at 128 bits, 11 cells, 14 nodes, 13 s
+  record  5 SNR 6.5 dB: 2 rings proved at 128 bits, 11 cells, 14 nodes, 14 s
+  record  6 SNR 7 dB: 2 rings proved at 128 bits, 12 cells, 15 nodes, 14 s
+  record  7 SNR 7.5 dB: 2 rings proved at 128 bits, 13 cells, 16 nodes, 15 s
+  record  8 SNR 8 dB: 2 rings proved at 128 bits, 13 cells, 17 nodes, 16 s
+  record  9 SNR 8.5 dB: 2 rings proved at 128 bits, 13 cells, 17 nodes, 16 s
+  record 10 SNR 9 dB: 2 rings proved at 128 bits, 14 cells, 18 nodes, 17 s
+  record 11 SNR 9.5 dB: 2 rings proved at 128 bits, 15 cells, 19 nodes, 17 s
+  record 12 SNR 10 dB: 2 rings proved at 128 bits, 16 cells, 20 nodes, 19 s
+  record 13 SNR 10.5 dB: 3 rings proved at 128 bits, 16 cells, 21 nodes, 33 s
+  record 14 SNR 11 dB: 3 rings proved at 128 bits, 18 cells, 23 nodes, 33 s
+  record 15 SNR 11.5 dB: 3 rings proved at 128 bits, 19 cells, 24 nodes, 34 s
+  record 16 SNR 12 dB: 3 rings proved at 128 bits, 21 cells, 27 nodes, 34 s
+  record 17 SNR 12.5 dB: 3 rings proved at 128 bits, 20 cells, 26 nodes, 33 s
+  record 18 SNR 13 dB: 3 rings proved at 128 bits, 22 cells, 28 nodes, 33 s
+  record 19 SNR 13.5 dB: 3 rings proved at 128 bits, 23 cells, 29 nodes, 36 s
+  record 20 SNR 14 dB: 4 rings proved at 128 bits, 25 cells, 32 nodes, 36 s
+  record 21 SNR 14.5 dB: 4 rings proved at 128 bits, 27 cells, 34 nodes, 37 s
+  record 22 SNR 15 dB: 4 rings proved at 128 bits, 27 cells, 35 nodes, 38 s
+  record 23 SNR 15.5 dB: 4 rings proved at 128 bits, 28 cells, 36 nodes, 40 s
+  record 24 SNR 16 dB: 5 rings proved at 128 bits, 29 cells, 38 nodes, 58 s
+  record 25 SNR 16.5 dB: 5 rings proved at 128 bits, 32 cells, 42 nodes, 83 s
+  record 26 SNR 17 dB: 5 rings proved at 128 bits, 36 cells, 46 nodes, 88 s
+  record 27 SNR 17.5 dB: 6 rings proved at 128 bits, 36 cells, 47 nodes, 100 s
+  record 28 SNR 18 dB: 6 rings proved at 128 bits, 40 cells, 52 nodes, 102 s
+  record 29 SNR 18.5 dB: 6 rings proved at 128 bits, 40 cells, 52 nodes, 101 s
+  record 30 SNR 19 dB: 7 rings proved at 128 bits, 45 cells, 58 nodes, 130 s
+  record 31 SNR 19.5 dB: 7 rings proved at 128 bits, 47 cells, 61 nodes, 141 s
+  record 32 SNR 20 dB: 8 rings proved at 128 bits, 50 cells, 65 nodes, 157 s
+  record 33 SNR 20.5 dB: 8 rings proved at 128 bits, 55 cells, 71 nodes, 235 s
+  record 34 SNR 21 dB: 9 rings proved at 128 bits, 58 cells, 76 nodes, 290 s
+  record 35 SNR 21.5 dB: 10 rings proved at 128 bits, 60 cells, 79 nodes, 321 s
+  record 36 SNR 22 dB: 10 rings proved at 128 bits, 63 cells, 83 nodes, 372 s
+  record 37 SNR 22.5 dB: 11 rings proved at 128 bits, 69 cells, 91 nodes, 459 s
+  record 38 SNR 23 dB: 12 rings proved at 128 bits, 75 cells, 99 nodes, 542 s
+  record 39 SNR 23.5 dB: 13 rings proved at 128 bits, 80 cells, 105 nodes, 613 s
+  record 40 SNR 24 dB: 14 rings proved at 128 bits, 87 cells, 114 nodes, 774 s
+  record 41 SNR 24.5 dB: 15 rings proved at 128 bits, 91 cells, 120 nodes, 1083 s
+  record 42 SNR 25 dB: 16 rings proved at 128 bits, 98 cells, 129 nodes, 1269 s
+  record 43 SNR 25.5 dB: 17 rings proved at 128 bits, 104 cells, 138 nodes, 1821 s
+
+44 of 44 records proved; 9298 s
+# {"status": "complete", "run_id": "1a466c9c92f141888b73b4d2ddc4c233", "records": 44, "proved": 44, "failed": []}

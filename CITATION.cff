@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, the certificates or the results they establish, please cite the paper below."
+title: "Capacity-achieving inputs of peak-limited Gaussian channels: code and certificates"
+type: software
+version: "1.0"
+repository-code: "https://github.com/aleugolini/amplitude-constrained-capacity"
+authors:
+  - family-names: Ugolini
+    given-names: Alessandro
+    affiliation: "Department of Engineering and Architecture, University of Parma, Italy"
+license: MIT
+keywords:
+  - amplitude-constrained channel
+  - peak-limited channel
+  - capacity-achieving input
+  - computer-assisted proof
+  - interval arithmetic
+preferred-citation:
+  type: unpublished
+  title: "The Capacity-Achieving Input of Peak-Limited Gaussian Channels: Certified Transition Maps and Second-Order Transitions"
+  authors:
+    - family-names: Ugolini
+      given-names: Alessandro
+      affiliation: "Department of Engineering and Architecture, University of Parma, Italy"
+  year: 2026
+  notes: "Submitted to IEEE Trans. Inform. Theory"

@@ -1,0 +1,10 @@
+# {"name": "quadrature_single_ring", "started": "2026-11-26 14:16:42", "python": "3.12.3", "python_flint": "0.9.0", "prec_bits": 128, "sources_sha256": {"quadrature_single_ring.py": "4b4c9c2acdef4f670f1c15ce96a3588a16860ce34495af5a4d362243c170f52b", "certio.py": "2f19919f37515b486c20c5b4b0e30fb8e97c8b3f1034ef8b653b04657e3b0858"}, "status": "running", "run_id": "18d8c0590450442981bba40afef11360"}
+F(2.4) at 53 bits: [-0.050517483 +/- 1.35e-11]  (0.05 s)
+F(2.4) at 80 bits: [-0.050517483 +/- 1.32e-11]  (0.16 s)
+F(2.4) at 128 bits: [-0.050517483 +/- 1.32e-11]  (0.29 s)
+candidate R2 = 2.453389957967374 (53-bit bisection)
+80 bits:  R2 in [2.4533899579695912362 +/- 1.27e-20]  (1.6 s)
+128 bits: R2 in [2.45338995796959123618948018343 +/- 2.58e-30]  (2.9 s)
+  F(lo) = [-7.696e-31 +/- 4.15e-35] < 0, F(hi) = [7.696e-31 +/- 4.17e-35] > 0
+  peak SNR R2^2 = 6.019122 (7.7953 dB per real dimension), total P/N = R2^2/2 = 4.7850 dB
+# {"status": "complete", "run_id": "18d8c0590450442981bba40afef11360", "R2": "[2.45338995796959123618948018343 +/- 2.58e-30]"}

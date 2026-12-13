@@ -1,0 +1,17 @@
+{
+ "meta": {
+  "name": "quadrature_single_ring",
+  "started": "2026-11-26 14:16:42",
+  "python": "3.12.3",
+  "python_flint": "0.9.0",
+  "prec_bits": 128,
+  "sources_sha256": {
+   "quadrature_single_ring.py": "4b4c9c2acdef4f670f1c15ce96a3588a16860ce34495af5a4d362243c170f52b",
+   "certio.py": "2f19919f37515b486c20c5b4b0e30fb8e97c8b3f1034ef8b653b04657e3b0858"
+  },
+  "status": "complete",
+  "run_id": "18d8c0590450442981bba40afef11360",
+  "R2": "[2.45338995796959123618948018343 +/- 2.58e-30]"
+ },
+ "steps": []
+}

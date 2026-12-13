@@ -1,0 +1,15 @@
+% amp_refine_check: root minus table value, for NGH = [160 240 320], then NGH = 320 with Newton tol 1e-10
+A7  appearance         table 7.8834798596 | +1.3e-11 +1.1e-11 +1.2e-11 +1.4e-11 | spread 2.9e-12
+A8  splitting          table 8.7590077552 | -3.6e-11 -3.7e-11 -3.5e-11 -3.5e-11 | spread 2.5e-12
+A9  appearance         table 9.6096906207 | +3.2e-11 +2.3e-11 +3.0e-11 +3.5e-11 | spread 1.2e-11
+A10 splitting          table 10.4387115429 | +4.0e-11 +3.5e-11 +4.3e-11 +4.3e-11 | spread 8.3e-12
+A11 appearance         table 11.2485854341 | +3.6e-11 +4.8e-12 +4.0e-11 +2.4e-11 | spread 3.5e-11
+A12 splitting          table 12.0413454034 | +4.5e-11 +3.1e-11 +6.9e-11 +7.1e-11 | spread 3.9e-11
+A13 appearance         table 12.8186660521 | -9.9e-12 -2.2e-10 -3.3e-11 -4.9e-11 | spread 2.1e-10
+A14 splitting          table 13.5819483227 | -3.9e-11 -1.1e-10 +2.3e-11 +3.4e-11 | spread 1.4e-10
+A15 appearance         table 14.3323797879 | +3.1e-10 -3.3e-10 +1.8e-10 +2.6e-10 | spread 6.4e-10
+A16 splitting          table 15.0709786362 | -2.5e-11 -2.3e-10 +3.0e-10 +3.1e-10 | spread 5.5e-10
+A17 appearance         table 15.7986264926 | +0.0e+00 -6.1e-10 +3.0e-10 +3.7e-10 | spread 9.8e-10
+A18 splitting          table 16.5160933847 | +1.4e-10 -5.3e-10 +8.3e-10 +1.0e-09 | spread 1.5e-09
+A19 appearance         table 17.2240570590 | +4.2e-10 -5.0e-09 +1.3e-09 +6.8e-11 | spread 6.3e-09
+A20 splitting          table 17.9231181353 | +2.5e-10 -2.2e-09 +2.1e-09 +2.8e-09 | spread 5.0e-09

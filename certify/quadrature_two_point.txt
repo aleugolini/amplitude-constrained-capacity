@@ -1,0 +1,169 @@
+# {"name": "quadrature_two_point", "started": "2026-11-26 14:16:49", "python": "3.12.3", "python_flint": "0.9.0", "prec_bits": 80, "sources_sha256": {"quadrature_two_point.py": "e769d5f9a9276a567f5cef1fdf769811ce559858ea2bec2c4c38c7ee0ace9202", "certio.py": "2f19919f37515b486c20c5b4b0e30fb8e97c8b3f1034ef8b653b04657e3b0858", "quadrature_single_ring.py": "4b4c9c2acdef4f670f1c15ce96a3588a16860ce34495af5a4d362243c170f52b", "quadrature_single_ring.txt": "0b3e7cf6ee4ae7d25027f73aba41f182671496439bb5f11ad95ab40b1bfbbdc5"}, "status": "running", "run_id": "2ea9341636f9488ab3a8dc5e6619773b", "prerequisite_R2": {"file": "quadrature_single_ring.txt", "sha256": "0b3e7cf6ee4ae7d25027f73aba41f182671496439bb5f11ad95ab40b1bfbbdc5", "final": {"status": "complete", "run_id": "18d8c0590450442981bba40afef11360", "R2": "[2.45338995796959123618948018343 +/- 2.58e-30]"}, "producer": {"name": "quadrature_single_ring", "started": "2026-11-26 14:16:42", "prec_bits": 128, "sources_sha256": {"quadrature_single_ring.py": "4b4c9c2acdef4f670f1c15ce96a3588a16860ce34495af5a4d362243c170f52b", "certio.py": "2f19919f37515b486c20c5b4b0e30fb8e97c8b3f1034ef8b653b04657e3b0858"}, "run_id": "18d8c0590450442981bba40afef11360"}}}
+R2 in [2.453389957969591236189481 +/- 8.22e-25] (quadrature_single_ring); the first ball starts below it
+R3 candidate [3.4203484442998393812 +/- 9.57e-21] (p0 = 0.0920247518)
+  Krawczyk on H, r = 1e-03: inconclusive (p0 bracket on the R3 Krawczyk box)
+  Krawczyk on H, r = 5e-04: True, H'(X) in [0.3564, 0.4256]
+  H(R* - r) = [-0.000195460 +/- 3.43e-10] < 0, H(R* + r) = [0.000195499 +/- 3.14e-10] > 0; F_p < 0 on [0, 1/2] x X (1 boxes); g''''(0)/3 in [-0.11 +/- 6.10e-3] < 0 on X
+  ok [2.453390, 2.455390] p0 0.00019 h -0.2589 delta 0.500 (psi < 0) dR 0.077 boxes  15 28.4s
+  ok [2.455390, 2.458390] p0 0.00065 h -0.2586 delta 0.650 (psi < 0) dR 0.075 boxes  13 28.4s
+  ok [2.458390, 2.462890] p0 0.00134 h -0.2582 delta 0.845 (psi < 0) dR 0.072 boxes  11 27.5s
+  ok [2.462890, 2.469640] p0 0.00237 h -0.2576 delta 1.099 (psi < 0) dR 0.067 boxes   9 27.1s
+  ok [2.469640, 2.479765] p0 0.00389 h -0.2567 delta 0.857 (psi < 0) dR 0.060 boxes  13 39.6s
+  ok [2.479765, 2.494952] p0 0.00614 h -0.2552 delta 1.114 (psi < 0) dR 0.049 boxes  11 32.2s
+  fail [2.494952, +2.28e-02]: B&B failed at sigma in [0.9819, 0.9869], G = [+/- 0.0358], boxes 8
+  ok [2.494952, 2.506343] p0 0.00845 h -0.2535 delta 0.869 (psi < 0) dR 0.056 boxes  13 40.1s
+  ok [2.506343, 2.523429] p0 0.01087 h -0.2517 delta 0.678 (psi < 0) dR 0.044 boxes  21 49.8s
+  fail [2.523429, +2.56e-02]: B&B failed at sigma in [0.9695, 0.9897], G = [+/- 0.0464], boxes 6
+  ok [2.523429, 2.536243] p0 0.01335 h -0.2497 delta 0.881 (psi < 0) dR 0.052 boxes  13 33.0s
+  ok [2.536243, 2.555465] p0 0.01595 h -0.2475 delta 0.687 (psi < 0) dR 0.039 boxes  23 54.3s
+  fail [2.555465, +2.88e-02]: B&B failed at sigma in [0.9724, 0.9926], G = [+/- 0.0506], boxes 6
+  ok [2.555465, 2.569881] p0 0.01860 h -0.2450 delta 0.893 (psi < 0) dR 0.047 boxes  15 35.9s
+  fail [2.569881, +2.16e-02]: B&B failed at sigma in [0.9846, 0.9874], G = [+/- 0.0331], boxes 9
+  ok [2.569881, 2.580694] p0 0.02055 h -0.2431 delta 1.161 (psi < 0) dR 0.053 boxes  11 32.0s
+  ok [2.580694, 2.596912] p0 0.02259 h -0.2410 delta 0.906 (psi < 0) dR 0.042 boxes  19 50.0s
+  fail [2.596912, +2.43e-02]: B&B failed at sigma in [0.9787, 0.9899], G = [+/- 0.0401], boxes 7
+  ok [2.596912, 2.609076] p0 0.02468 h -0.2387 delta 1.178 (psi < 0) dR 0.049 boxes  11 32.9s
+  ok [2.609076, 2.627321] p0 0.02688 h -0.2362 delta 0.919 (psi < 0) dR 0.037 boxes  21 54.3s
+  fail [2.627321, +2.74e-02]: B&B failed at sigma in [0.9700, 0.9926], G = [+/- 0.0501], boxes 6
+  ok [2.627321, 2.641005] p0 0.02912 h -0.2334 delta 1.194 (psi < 0) dR 0.045 boxes  11 33.5s
+  fail [2.641005, +2.05e-02]: B&B failed at sigma in [0.9868, 0.9880], G = [+/- 0.0307], boxes 10
+  ok [2.641005, 2.651269] p0 0.03077 h -0.2313 delta 0.931 (psi < 0) dR 0.051 boxes  15 44.3s
+  ok [2.651269, 2.666663] p0 0.03250 h -0.2290 delta 0.726 (psi < 0) dR 0.041 boxes  21 52.4s
+  fail [2.666663, +2.31e-02]: B&B failed at sigma in [0.9803, 0.9902], G = [+/- 0.0378], boxes 7
+  ok [2.666663, 2.678209] p0 0.03428 h -0.2265 delta 0.944 (psi < 0) dR 0.047 boxes  17 40.2s
+  ok [2.678209, 2.695528] p0 0.03615 h -0.2237 delta 0.737 (psi < 0) dR 0.036 boxes  23 56.0s
+  fail [2.695528, +2.60e-02]: bracket sign at p = 0.0428823 (spread x2.5): [+/- 0.0461]
+  ok [2.695528, 2.708518] p0 0.03806 h -0.2207 delta 0.958 (psi < 0) dR 0.043 boxes  19 44.2s
+  fail [2.708518, +1.95e-02]: B&B failed at sigma in [0.9879, 0.9886], G = [+/- 0.0288], boxes 11
+  ok [2.708518, 2.718260] p0 0.03947 h -0.2184 delta 1.245 (psi < 0) dR 0.048 boxes  11 34.0s
+  ok [2.718260, 2.732872] p0 0.04095 h -0.2159 delta 0.971 (psi < 0) dR 0.039 boxes  19 53.0s
+  fail [2.732872, +2.19e-02]: B&B failed at sigma in [0.9794, 0.9906], G = [+/- 0.0369], boxes 7
+  ok [2.732872, 2.743832] p0 0.04247 h -0.2132 delta 1.262 (psi < 0) dR 0.045 boxes  11 34.7s
+  ok [2.743832, 2.760272] p0 0.04407 h -0.2103 delta 0.985 (psi < 0) dR 0.035 boxes  21 57.4s
+  fail [2.760272, +2.47e-02]: bracket sign at p = 0.0498508 (spread x2.5): [+/- 0.0412]
+  ok [2.760272, 2.772601] p0 0.04571 h -0.2071 delta 0.768 (psi < 0) dR 0.041 boxes  21 53.6s
+  ok [2.772601, 2.791096] p0 0.04743 h -0.2037 delta 0.998 (psi < 0) dR 0.030 boxes  29 68.3s
+  fail [2.791096, +2.77e-02]: bracket sign at p = 0.05362 (spread x2.5): [+/- 0.0471]
+  ok [2.791096, 2.804967] p0 0.04919 h -0.2000 delta 0.779 (psi < 0) dR 0.038 boxes  21 53.1s
+  fail [2.804967, +2.08e-02]: B&B failed at sigma in [0.9861, 0.9911], G = [+/- 0.0316], boxes 8
+  ok [2.804967, 2.815370] p0 0.05048 h -0.1971 delta 1.012 (psi < 0) dR 0.043 boxes  19 45.9s
+  ok [2.815370, 2.830975] p0 0.05184 h -0.1940 delta 0.790 (psi < 0) dR 0.034 boxes  23 71.5s
+  fail [2.830975, +2.34e-02]: bracket sign at p = 0.0567612 (spread x2.5): [+/- 0.0366]
+  ok [2.830975, 2.842678] p0 0.05324 h -0.1907 delta 1.027 (psi < 0) dR 0.039 boxes  19 53.1s
+  ok [2.842678, 2.860234] p0 0.05470 h -0.1870 delta 0.801 (psi < 0) dR 0.029 boxes  29 81.7s
+  fail [2.860234, +2.63e-02]: bracket sign at p = 0.0599828 (spread x2.5): [+/- 0.0419]
+  ok [2.860234, 2.873400] p0 0.05620 h -0.1832 delta 1.041 (psi < 0) dR 0.036 boxes  19 54.2s
+  fail [2.873400, +1.97e-02]: B&B failed at sigma in [0.9860, 0.9916], G = [+/- 0.0303], boxes 8
+  ok [2.873400, 2.883275] p0 0.05731 h -0.1802 delta 0.812 (psi < 0) dR 0.041 boxes  21 62.1s
+  ok [2.883275, 2.898087] p0 0.05847 h -0.1770 delta 1.056 (psi < 0) dR 0.032 boxes  21 82.8s
+  fail [2.898087, +2.22e-02]: bracket sign at p = 0.0626775 (spread x2.5): [+/- 0.0326]
+  ok [2.898087, 2.909197] p0 0.05966 h -0.1735 delta 0.823 (psi < 0) dR 0.038 boxes  21 88.3s
+  ok [2.909197, 2.925860] p0 0.06091 h -0.1698 delta 1.070 (psi < 0) dR 0.028 boxes  25 159.9s
+  fail [2.925860, +2.50e-02]: bracket sign at p = 0.0654463 (spread x2.5): [+/- 0.0375]
+  ok [2.925860, 2.938358] p0 0.06220 h -0.1658 delta 0.835 (psi < 0) dR 0.034 boxes  21 92.9s
+  fail [2.938358, +1.87e-02]: bracket sign at p = 0.0655464 (spread x2.5): [+/- 0.0253]
+  ok [2.938358, 2.947732] p0 0.06315 h -0.1628 delta 1.085 (psi < 0) dR 0.039 boxes  19 84.1s
+  ok [2.947732, 2.961792] p0 0.06415 h -0.1595 delta 0.847 (psi < 0) dR 0.031 boxes  23 116.1s
+  fail [2.961792, +2.11e-02]: bracket sign at p = 0.0677699 (spread x2.5): [+/- 0.0291]
+  ok [2.961792, 2.972337] p0 0.06517 h -0.1560 delta 1.100 (psi < 0) dR 0.036 boxes  19 108.7s
+  ok [2.972337, 2.988155] p0 0.06625 h -0.1522 delta 0.858 (psi < 0) dR 0.027 boxes  29 131.5s
+  fail [2.988155, +2.37e-02]: bracket sign at p = 0.0701615 (spread x2.5): [+/- 0.0335]
+  ok [2.988155, 3.000018] p0 0.06736 h -0.1481 delta 1.116 (psi < 0) dR 0.033 boxes  19 91.4s
+  fail [3.000018, +1.78e-02]: bracket sign at p = 0.0702494 (spread x2.5): [+/- 0.0226]
+  ok [3.000018, 3.008915] p0 0.06818 h -0.1450 delta 0.870 (psi < 0) dR 0.037 boxes  21 128.0s
+  ok [3.008915, 3.022261] p0 0.06904 h -0.1417 delta 1.131 (psi < 0) dR 0.030 boxes  21 112.7s
+  fail [3.022261, +2.00e-02]: bracket sign at p = 0.0721746 (spread x2.5): [+/- 0.0260]
+  ok [3.022261, 3.032271] p0 0.06993 h -0.1382 delta 0.883 (psi < 0) dR 0.034 boxes  23 126.8s
+  ok [3.032271, 3.047285] p0 0.07086 h -0.1343 delta 1.147 (psi < 0) dR 0.026 boxes  23 119.5s
+  fail [3.047285, +2.25e-02]: bracket sign at p = 0.0742498 (spread x2.5): [+/- 0.0301]
+  ok [3.047285, 3.058546] p0 0.07182 h -0.1303 delta 0.895 (psi < 0) dR 0.031 boxes  25 148.0s
+  fail [3.058546, +1.69e-02]: bracket sign at p = 0.0743272 (spread x2.5): [+/- 0.0202]
+  ok [3.058546, 3.066992] p0 0.07253 h -0.1272 delta 1.163 (psi < 0) dR 0.035 boxes  19 127.3s
+  ok [3.066992, 3.079660] p0 0.07328 h -0.1239 delta 0.907 (psi < 0) dR 0.029 boxes  25 119.0s
+  fail [3.079660, +1.90e-02]: bracket sign at p = 0.0760014 (spread x2.5): [+/- 0.0233]
+  ok [3.079660, 3.089161] p0 0.07405 h -0.1204 delta 1.180 (psi < 0) dR 0.033 boxes  19 95.6s
+  ok [3.089161, 3.103413] p0 0.07486 h -0.1165 delta 0.920 (psi < 0) dR 0.025 boxes  27 125.0s
+  fail [3.103413, +2.14e-02]: bracket sign at p = 0.0778097 (spread x2.5): [+/- 0.0270]
+  ok [3.103413, 3.114102] p0 0.07570 h -0.1125 delta 1.196 (psi < 0) dR 0.030 boxes  19 84.4s
+  fail [3.114102, +1.60e-02]: bracket sign at p = 0.0778779 (spread x2.5): [+/- 0.0181]
+  ok [3.114102, 3.122119] p0 0.07631 h -0.1094 delta 0.933 (psi < 0) dR 0.034 boxes  23 101.0s
+  ok [3.122119, 3.134144] p0 0.07696 h -0.1061 delta 0.728 (psi < 0) dR 0.027 boxes  31 117.9s
+  fail [3.134144, +1.80e-02]: bracket sign at p = 0.0793397 (spread x2.5): [+/- 0.0209]
+  ok [3.134144, 3.143163] p0 0.07764 h -0.1026 delta 0.946 (psi < 0) dR 0.032 boxes  23 89.6s
+  fail [3.143163, +1.35e-02]: bracket sign at p = 0.0772913 (spread x2.5): [+/- 0.0144]
+  ok [3.143163, 3.149927] p0 0.07813 h -0.1000 delta 1.230 (psi < 0) dR 0.034 boxes  19 86.6s
+  ok [3.149927, 3.160073] p0 0.07866 h -0.0971 delta 0.959 (psi < 0) dR 0.029 boxes  25 111.7s
+  fail [3.160073, +1.52e-02]: bracket sign at p = 0.0805866 (spread x2.5): [+/- 0.0164]
+  ok [3.160073, 3.167683] p0 0.07920 h -0.0941 delta 1.247 (psi < 0) dR 0.033 boxes  19 86.0s
+  ok [3.167683, 3.179097] p0 0.07978 h -0.0909 delta 0.973 (psi < 0) dR 0.027 boxes  27 117.2s
+  fail [3.179097, +1.71e-02]: bracket sign at p = 0.0818813 (spread x2.5): [+/- 0.0189]
+  ok [3.179097, 3.187658] p0 0.08037 h -0.0875 delta 0.759 (psi < 0) dR 0.031 boxes  31 123.0s
+  fail [3.187658, +1.28e-02]: bracket sign at p = 0.0819327 (spread x2.5): [+/- 0.0128]
+  ok [3.187658, 3.194079] p0 0.08081 h -0.0849 delta 0.986 (psi < 0) dR 0.033 boxes  23 91.7s
+  ok [3.194079, 3.203710] p0 0.08128 h -0.0821 delta 0.769 (psi < 0) dR 0.029 boxes  33 128.8s
+  fail [3.203710, +1.44e-02]: bracket sign at p = 0.0829878 (spread x2.5): [+/- 0.0148]
+  ok [3.203710, 3.210933] p0 0.08176 h -0.0792 delta 1.000 (psi < 0) dR 0.032 boxes  23 90.0s
+  ok [3.210933, 3.221768] p0 0.08227 h -0.0760 delta 0.780 (psi < 0) dR 0.026 boxes  35 119.3s
+  fail [3.221768, +1.63e-02]: bracket sign at p = 0.084138 (spread x2.5): [+/- 0.0171]
+  ok [3.221768, 3.229894] p0 0.08280 h -0.0726 delta 1.014 (psi < 0) dR 0.030 boxes  25 90.8s
+  fail [3.229894, +1.22e-02]: bracket sign at p = 0.0841841 (spread x2.5): [+/- 0.0116]
+  ok [3.229894, 3.235988] p0 0.08319 h -0.0701 delta 0.791 (psi < 0) dR 0.032 boxes  31 113.0s
+  ok [3.235988, 3.245130] p0 0.08360 h -0.0674 delta 1.028 (psi < 0) dR 0.028 boxes  29 104.6s
+  fail [3.245130, +1.37e-02]: bracket sign at p = 0.0851229 (spread x2.5): [+/- 0.0134]
+  ok [3.245130, 3.251987] p0 0.08403 h -0.0645 delta 0.802 (psi < 0) dR 0.031 boxes  31 104.6s
+  ok [3.251987, 3.262271] p0 0.08449 h -0.0615 delta 0.626 (psi < 0) dR 0.026 boxes  41 120.8s
+  fail [3.262271, +1.54e-02]: bracket sign at p = 0.0861477 (spread x2.5): [+/- 0.0155]
+  ok [3.262271, 3.269985] p0 0.08496 h -0.0582 delta 0.813 (psi < 0) dR 0.029 boxes  35 102.0s
+  fail [3.269985, +1.16e-02]: bracket sign at p = 0.0861891 (spread x2.5): [+/- 0.0105]
+  ok [3.269985, 3.275770] p0 0.08530 h -0.0558 delta 1.057 (psi < 0) dR 0.031 boxes  25 77.6s
+  ok [3.275770, 3.284447] p0 0.08567 h -0.0531 delta 0.825 (psi < 0) dR 0.027 boxes  35 98.4s
+  fail [3.284447, +1.30e-02]: bracket sign at p = 0.0870266 (spread x2.5): [+/- 0.0121]
+  ok [3.284447, 3.290956] p0 0.08605 h -0.0503 delta 1.072 (psi < 0) dR 0.030 boxes  27 80.0s
+  ok [3.290956, 3.300718] p0 0.08646 h -0.0473 delta 0.836 (psi < 0) dR 0.025 boxes  35 97.6s
+  fail [3.300718, +1.46e-02]: bracket sign at p = 0.087942 (spread x2.5): [+/- 0.0140]
+  ok [3.300718, 3.308040] p0 0.08688 h -0.0442 delta 0.652 (psi < 0) dR 0.028 boxes  41 104.0s
+  fail [3.308040, +1.10e-02]: bracket sign at p = 0.0879793 (spread x2.5): [+/- 9.46e-3]
+  ok [3.308040, 3.313531] p0 0.08719 h -0.0418 delta 0.848 (psi < 0) dR 0.031 boxes  33 85.8s
+  ok [3.313531, 3.321768] p0 0.08752 h -0.0393 delta 0.661 (psi < 0) dR 0.027 boxes  43 112.3s
+  fail [3.321768, +1.24e-02]: bracket sign at p = 0.0887285 (spread x2.5): [+/- 0.0110]
+  ok [3.321768, 3.327946] p0 0.08786 h -0.0366 delta 0.860 (psi < 0) dR 0.029 boxes  35 93.4s
+  fail [3.327946, +9.27e-03]: B&B failed at sigma in [0.1206, 0.1478], G = [+/- 8.25e-3], boxes 67
+  ok [3.327946, 3.332579] p0 0.08811 h -0.0345 delta 0.671 (psi < 0) dR 0.031 boxes  41 113.7s
+  ok [3.332579, 3.339529] p0 0.08838 h -0.0324 delta 0.523 (psi < 0) dR 0.028 boxes  53 119.0s
+  fail [3.339529, +1.04e-02]: bracket sign at p = 0.0893757 (spread x2.5): [+/- 8.61e-3]
+  ok [3.339529, 3.344741] p0 0.08866 h -0.0301 delta 0.680 (psi < 0) dR 0.030 boxes  43 104.4s
+  fail [3.344741, +7.82e-03]: B&B failed at sigma in [0.0949, 0.1510], G = [+/- 5.85e-3], boxes 59
+  ok [3.344741, 3.348651] p0 0.08887 h -0.0283 delta 0.884 (psi < 0) dR 0.032 boxes  33 88.5s
+  ok [3.348651, 3.354515] p0 0.08909 h -0.0265 delta 0.414 (psi < 0) dR 0.029 boxes  65 134.9s
+  fail [3.354515, +8.80e-03]: B&B failed at sigma in [0.0960, 0.2081], G = [+/- 7.91e-3], boxes 47
+  ok [3.354515, 3.358913] p0 0.08932 h -0.0245 delta 0.538 (psi < 0) dR 0.031 boxes  51 109.4s
+  fail [3.358913, +6.60e-03]: B&B failed at sigma in [0.1247, 0.1251], G = [+/- 4.62e-3], boxes 87
+  ok [3.358913, 3.362211] p0 0.08949 h -0.0231 delta 0.699 (psi < 0) dR 0.032 boxes  41 97.7s
+  ok [3.362211, 3.367159] p0 0.08968 h -0.0215 delta 0.545 (psi < 0 on [0, 0.351], decreasing after) dR 0.030 boxes  53 120.5s
+  fail [3.367159, +7.42e-03]: B&B failed at sigma in [0.1261, 0.1531], G = [+/- 5.60e-3], boxes 69
+  ok [3.367159, 3.370870] p0 0.08987 h -0.0199 delta 0.425 (psi < 0) dR 0.031 boxes  63 120.4s
+  ok [3.370870, 3.376436] p0 0.09007 h -0.0181 delta 0.553 (psi < 0 on [0, 0.138], decreasing after) dR 0.028 boxes  55 112.9s
+  fail [3.376436, +8.35e-03]: B&B failed at sigma in [0.1275, 0.1815], G = [+/- 6.68e-3], boxes 61
+  ok [3.376436, 3.380611] p0 0.09028 h -0.0162 delta 0.431 (psi < 0 on [0, 0.196], decreasing after) dR 0.030 boxes  67 180.4s
+  ok [3.380611, 3.386873] p0 0.09050 h -0.0142 delta 0.561 (psi decreasing from 0, H <= 0) dR 0.027 boxes  61 188.1s
+  fail [3.386873, +9.39e-03]: bracket sign at p = 0.0913337 (spread x2.5): [+/- 7.22e-3]
+  ok [3.386873, 3.391569] p0 0.09074 h -0.0121 delta 0.437 (psi < 0 on [0, 0.0199], decreasing after) dR 0.029 boxes  73 206.8s
+  ok [3.391569, 3.398614] p0 0.09099 h -0.0098 delta 0.569 (psi decreasing from 0, H <= 0) dR 0.026 boxes  73 211.5s
+  fail [3.398614, +1.06e-02]: bracket sign at p = 0.0918998 (spread x2.5): [+/- 8.35e-3]
+  fail [3.398614, +5.28e-03]: B&B failed at sigma in [0.1303, 0.1438], G = [+/- 2.91e-3], boxes 83
+  ok [3.398614, 3.401256] p0 0.09119 h -0.0079 delta 0.739 (psi < 0 on [0, 0.04], decreasing after) dR 0.032 boxes  45 263.0s
+  ok [3.401256, 3.405218] p0 0.09133 h -0.0067 delta 0.577 (psi decreasing from 0, H <= 0) dR 0.030 boxes  59 318.3s
+  fail [3.405218, +5.94e-03]: B&B failed at sigma in [0.1319, 0.1856], G = [+/- 3.70e-3], boxes 61
+  ok [3.405218, 3.408190] p0 0.09147 h -0.0053 delta 0.750 (psi decreasing from 0, H <= 0) dR 0.031 boxes  47 263.6s
+  ok [3.408190, 3.412648] p0 0.09162 h -0.0039 delta 0.585 (psi decreasing from 0, H <= 0) dR 0.029 boxes  63 303.9s
+  fail [3.412648, +6.69e-03]: no delta near 0 (h_up = [0.00040944 +/- 4.74e-9])
+  ok [3.412648, 3.415992] p0 0.09178 h -0.0024 delta 0.760 (psi decreasing from 0, H <= 0) dR 0.030 boxes  47 273.0s
+  fail [3.415992, +5.02e-03]: no delta near 0 (h_up = [6.9115e-5 +/- 3.88e-11])
+  ok [3.415992, 3.418500] p0 0.09190 h -0.0012 delta 0.593 (psi decreasing from 0, H <= 0) dR 0.031 boxes  61 322.7s
+  ok [3.418500, 3.419848] p0 0.09198 h -0.0005 delta 0.771 (psi decreasing from 0, H <= 0) dR 0.033 boxes  47 260.1s
+  ok [3.419848, 3.420393] p0 0.09202 h -0.0001 delta 0.601 (psi decreasing from 0, H <= 0) dR 0.034 boxes  57 306.1s  [claim only for R <= R3]
+
+certified: for every R in (R2, R3] the input {mass at 0, ring R} satisfies KKT (unconditional for R <= 3.4198484443); steps 101, 12770 s
+R3 in [3.42034844429983938119006525690 +/- 2.07e-30]  (total SNR 7.6711 dB)
+p0(R3) in [0.092024751812051650264 +/- 4.93e-22]
+# {"status": "complete", "run_id": "2ea9341636f9488ab3a8dc5e6619773b", "R3": "[3.42034844429983938119006525690 +/- 2.07e-30]", "p0_R3": "[0.092024751812051650264 +/- 4.93e-22]"}

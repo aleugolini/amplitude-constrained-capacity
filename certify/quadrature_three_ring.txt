@@ -1,0 +1,122 @@
+# {"name": "quadrature_three_ring", "started": "2026-12-02 15:35:52", "python": "3.12.3", "python_flint": "0.9.0", "prec_bits": 80, "sources_sha256": {"quadrature_three_ring.py": "f521bea792c06105c4d7dba1dfd60568d57ab839e1d609cf99c353008acdbb27", "quadrature_three_component.py": "48a18526927938961ff738233fbd910d02801f2dfa2c68fc4ffc51a39a38c0e6", "quadrature_two_ring.py": "badd04500a024d7d94fe3ffe667c50870bfbf8219284dd1603754d70096e5501", "quadrature_two_point.py": "e769d5f9a9276a567f5cef1fdf769811ce559858ea2bec2c4c38c7ee0ace9202", "five_point_continuation.py": "9b0852a33bd8bd4c91294d0df3bceacd547885d3e57e5b884c5675e0c14466ad", "kkt_arb.py": "26100a1af68ae5c59eaf460063ef0b2e9f8767acf2bb079034264cb5db227f66", "normal_form_enclosures_quadrature.py": "b56e641c8166ce4f2ef5b994b4b6ca2d67ae94a92c0da51e88c7cce9e0176ad4", "certio.py": "2f19919f37515b486c20c5b4b0e30fb8e97c8b3f1034ef8b653b04657e3b0858"}, "status": "running", "run_id": "63fcec7cecd74d0eb6db1438320a1161", "workers": 96, "prerequisite_R5": {"file": "quadrature_three_component.txt", "sha256": "da2a15f3ff65301a6e157feaf99bdd71d6658b02bf206d74ab23dcfb49713297", "final": {"status": "complete", "run_id": "0f47dfeb4d4048d7ae565547b61f99f2", "R5": "[5.60509384702456373311788959619 +/- 7.70e-31]", "q_R5": "[0.2404571837221316512179605 +/- 8.86e-27]", "a_R5": "[2.771844115698538297082723 +/- 2.68e-25]", "p0_R5": "[0.03437265487060247059670413 +/- 9.33e-28]", "p_switch": 0.01, "n_p": 17, "n_R": 79, "R_start": 4.847094816103808, "R_cond": 5.604993847024476, "R_end": 5.605093847024564, "X": "[5.605 +/- 1.94e-4]", "Xbox": [["290689215773381203546203*2^-80", "290700580053625746968667*2^-80"], ["837713270832407012869333*2^-78", "837763688875014201705685*2^-78"], ["664830301340204642051181*2^-84", "664897377436559111070829*2^-84"]]}, "producer": {"name": "quadrature_three_component", "started": "2026-11-29 17:10:30", "prec_bits": 80, "sources_sha256": {"quadrature_three_component.py": "48a18526927938961ff738233fbd910d02801f2dfa2c68fc4ffc51a39a38c0e6", "quadrature_two_ring.py": "badd04500a024d7d94fe3ffe667c50870bfbf8219284dd1603754d70096e5501", "quadrature_two_point.py": "e769d5f9a9276a567f5cef1fdf769811ce559858ea2bec2c4c38c7ee0ace9202", "five_point_continuation.py": "9b0852a33bd8bd4c91294d0df3bceacd547885d3e57e5b884c5675e0c14466ad", "kkt_arb.py": "26100a1af68ae5c59eaf460063ef0b2e9f8767acf2bb079034264cb5db227f66", "normal_form_enclosures_quadrature.py": "b56e641c8166ce4f2ef5b994b4b6ca2d67ae94a92c0da51e88c7cce9e0176ad4", "certio.py": "2f19919f37515b486c20c5b4b0e30fb8e97c8b3f1034ef8b653b04657e3b0858"}, "run_id": "0f47dfeb4d4048d7ae565547b61f99f2"}}, "controls": {"c_switch": 0.1, "c_R": 1.1, "n_chunks": 96, "quick": false, "W_U": 0.0005, "W_C": [[0.1, 0.0015], [0.4, 0.001], [1.1, 0.001]], "W_R": [[5.8, 0.0003], [6.0, 0.001], [6.72, 0.001]], "W_CAP": {"u": [[1000000000.0, 0.001]], "c": [[0.2, 0.003], [1000000000.0, 0.001]], "R": [[1000000000.0, 0.001]]}, "T_U": [[0.0, 3000.0], [0.01, 3050.0]], "T_C": [[0.1, 2900.0], [0.4, 3000.0], [0.8, 3520.0], [1.0, 3990.0], [1.5, 4800.0]], "T_R": [[5.7, 3150.0], [5.8, 3380.0], [6.0, 4790.0], [6.2, 5320.0], [6.4, 6000.0], [6.6, 8250.0], [6.7, 9030.0], [6.72, 9030.0]], "SCAN_WMAX": 0.04}}
+u = 0: R = [5.605093847024564 +/- 8.52e-16], q = [0.240457183722132 +/- 3.87e-16], a = [2.771844115698538 +/- 7.56e-16], p = [0.03437265487060247 +/- 4.95e-18] (the three-component input at R5)
+  contains the certified R5, q(R5), a(R5), p0(R5)
+switch roots: seed paths of 6 u- and 50 c-points and two validated point solves, 1067 s (fallbacks to z_point 0, retries from the previous point 0)
+R6 candidate: R* = [6.71162153189372254 +/- 2.97e-18], q = [0.252057179612 +/- 2.45e-13], a = [3.90502857014 +/- 3.78e-12], p = [0.0931536829718 +/- 3.55e-14], c = [1.64094541475 +/- 8.44e-13]
+  Krawczyk on G0, r = 1e-03: error parametric Krawczyk failed (component 1: K [3.91 +/- 8.14e-3], box [3.91 +/- 7.78e-3])
+  Krawczyk on G0, r = 5e-04: error R6 Krawczyk needs finite G0 and a nonzero finite G0' enclosure
+  Krawczyk on G0, r = 2e-04: error R6 Krawczyk needs finite G0 and a nonzero finite G0' enclosure
+  Krawczyk on G0, r = 1e-04: error R6 Krawczyk needs finite G0 and a nonzero finite G0' enclosure
+  Krawczyk on G0, r = 5e-05: True, G0'(X) in [0.012358, 0.045108]
+  G0(R* - r) = [-1.4364e-6 +/- 1.27e-11] < 0, G0(R* + r) = [1.4367e-6 +/- 2.07e-11] > 0: R6 is the unique root of G0 in X
+R6 in [6.71162153189372253703276400574 +/- 2.21e-30]  (total SNR 13.5262 dB)
+q(R6) in [0.2520571796117550549713029 +/- 4.87e-26]
+a(R6) in [3.905028570143775682991227 +/- 8.85e-25]
+p(R6) in [0.0931536829718354007568158 +/- 7.15e-26]
+c(R6) in [1.640945414750843369386183 +/- 5.79e-25]
+g''(0) at R6 in [-0.0021788923 +/- 2.86e-11] < 0
+modelled unconditional worker-hours (no conditional chunk, initialization, guesses or failed trials) 17 + 907 + 1254 = 2178
+u-phase: u in [0, 0.010000000000000002] in 1 chunks; c-phase: c in [0.1, 1.1] in 40 chunks; R-phase: R in [6.004315530951217, 6.711571531893679] in 55 chunks, conditional [6.711571531893679, 6.711621531893723]; modelled steps 20 + 971 + 707 (equal cost per chunk)
+R seed path: 71 points, 974 s (fallbacks and retries so far 0 and 0)
+97 chunks on 96 workers
+  chunk   0 u [0.0, 0.010000000000000002]: ok 12 steps, 0 fails, 89340 s 
+  chunk  96 R [6.711571531893679, 6.711621531893723]: ok 1 steps, 0 fails, 19949 s 
+  chunk   2 c [0.1409481574422032, 0.1795768422538111]: ok 15 steps, 0 fails, 118651 s 
+  chunk  24 c [0.7341555745178069, 0.7578068036443234]: ok 24 steps, 0 fails, 120129 s 
+  chunk   1 c [0.1, 0.1409481574422032]: ok 15 steps, 0 fails, 121190 s 
+  chunk  23 c [0.7102906874452679, 0.7341555745178069]: ok 24 steps, 0 fails, 121435 s 
+  chunk  48 R [6.120304126391168, 6.136309029419059]: ok 17 steps, 0 fails, 124826 s 
+  chunk  36 c [0.9997851603065576, 1.0201517132716595]: ok 21 steps, 0 fails, 124863 s 
+  chunk  43 R [6.038199037100108, 6.054909641590483]: ok 17 steps, 0 fails, 125437 s 
+  chunk   8 c [0.32286371927210145, 0.3502539374004616]: ok 28 steps, 0 fails, 128282 s 
+  chunk  52 R [6.1835519880152106, 6.199052482881095]: ok 16 steps, 0 fails, 128351 s 
+  chunk  67 R [6.402068560069033, 6.415530672814267]: ok 14 steps, 0 fails, 129862 s 
+  chunk   7 c [0.2953891638339528, 0.32286371927210145]: ok 28 steps, 0 fails, 138592 s 
+  chunk  57 R [6.259649102438001, 6.2744482852057155]: ok 15 steps, 0 fails, 141355 s 
+  chunk  93 R [6.684185995266186, 6.693367515891549]: ok 10 steps, 0 fails, 141859 s 
+  chunk  25 c [0.7578068036443234, 0.7812500121780802]: ok 24 steps, 0 fails, 141961 s 
+  chunk  56 R [6.244713839162601, 6.259649102438001]: ok 15 steps, 0 fails, 149924 s 
+  chunk  94 R [6.693367515891549, 6.702479022311637]: ok 10 steps, 0 fails, 155811 s 
+  chunk  68 R [6.415530672814267, 6.428670414325126]: ok 14 steps, 0 fails, 157136 s 
+  chunk  34 c [0.9583770227042379, 0.9792088962266443]: ok 21 steps, 0 fails, 158269 s 
+  chunk  33 c [0.9372797771166049, 0.9583770227042379]: ok 22 steps, 0 fails, 160451 s 
+  chunk  87 R [6.627466719478605, 6.637124013203575]: ok 10 steps, 0 fails, 160775 s 
+  chunk   3 c [0.1795768422538111, 0.21245156874935917]: ok 20 steps, 0 fails, 162163 s 
+  chunk  65 R [6.374520176838786, 6.388349895802348]: ok 14 steps, 0 fails, 166044 s 
+  chunk  85 R [6.607889599127418, 6.6177227093890965]: ok 10 steps, 0 fails, 167240 s 
+  chunk  77 R [6.524405425285304, 6.535409355838081]: ok 12 steps, 0 fails, 168561 s 
+  chunk  11 c [0.4047807519594707, 0.4317642384061782]: ok 27 steps, 0 fails, 169363 s 
+  chunk  10 c [0.37756058794182884, 0.4047807519594707]: ok 28 steps, 0 fails, 169486 s 
+  chunk  27 c [0.8044875913287407, 0.8274226699134044]: ok 23 steps, 0 fails, 169898 s 
+  chunk   4 c [0.21245156874935917, 0.24018389095383139]: ok 28 steps, 0 fails, 170495 s 
+  chunk  20 c [0.6373536895203078, 0.6618960647907066]: ok 25 steps, 0 fails, 171209 s 
+  chunk  76 R [6.513214243762135, 6.524405425285304]: ok 12 steps, 0 fails, 174155 s 
+  chunk  72 R [6.46636470224646, 6.478413542817039]: ok 13 steps, 0 fails, 174387 s 
+  chunk  21 c [0.6618960647907066, 0.6862062420275555]: ok 25 steps, 0 fails, 175079 s 
+  chunk  79 R [6.546235130687462, 6.556891125711425]: ok 11 steps, 0 fails, 175300 s 
+  chunk  64 R [6.360579606117159, 6.374520176838786]: ok 14 steps, 0 fails, 175519 s 
+  chunk  16 c [0.5367213300588513, 0.5622638278667792]: ok 26 steps, 0 fails, 175572 s 
+  chunk  84 R [6.597964031318946, 6.607889599127418]: ok 10 steps, 0 fails, 175752 s 
+  chunk  74 R [6.4902296160743695, 6.501825905785546]: ok 12 steps, 0 fails, 175969 s 
+  chunk  28 c [0.8274226699134044, 0.850017963238731]: ok 23 steps, 0 fails, 176014 s 
+  chunk  54 R [6.214419602906, 6.22963867539545]: ok 16 steps, 0 fails, 176367 s 
+  chunk  66 R [6.388349895802348, 6.402068560069033]: ok 14 steps, 0 fails, 177992 s 
+  chunk  32 c [0.915906741423689, 0.9372797771166049]: ok 22 steps, 0 fails, 178085 s 
+  chunk  51 R [6.167929872622699, 6.1835519880152106]: ok 16 steps, 0 fails, 178714 s 
+  chunk  58 R [6.2744482852057155, 6.289115043781131]: ok 15 steps, 0 fails, 178856 s 
+  chunk  55 R [6.22963867539545, 6.244713839162601]: ok 16 steps, 0 fails, 179600 s 
+  chunk  50 R [6.1521832288030724, 6.167929872622699]: ok 16 steps, 0 fails, 180621 s 
+  chunk  69 R [6.428670414325126, 6.441509874836816]: ok 13 steps, 0 fails, 181702 s 
+  chunk   5 c [0.24018389095383139, 0.2678294864754908]: ok 28 steps, 0 fails, 181816 s 
+  chunk  78 R [6.535409355838081, 6.546235130687462]: ok 11 steps, 0 fails, 182886 s 
+  chunk  39 c [1.0603917117777515, 1.0802729648437526]: ok 20 steps, 0 fails, 183521 s 
+  chunk  61 R [6.318065105361119, 6.332354950395395]: ok 15 steps, 0 fails, 184828 s 
+  chunk  41 R [6.004315530951217, 6.021335754537819]: ok 18 steps, 0 fails, 185982 s 
+  chunk  47 R [6.1041652310405725, 6.120304126391168]: ok 17 steps, 0 fails, 186500 s 
+  chunk  75 R [6.501825905785546, 6.513214243762135]: ok 12 steps, 0 fails, 187341 s 
+  chunk  73 R [6.478413542817039, 6.4902296160743695]: ok 12 steps, 0 fails, 188522 s 
+  chunk  17 c [0.5622638278667792, 0.5875448717617079]: ok 26 steps, 0 fails, 189141 s 
+  chunk  31 c [0.8942468210754, 0.915906741423689]: ok 22 steps, 0 fails, 189369 s 
+  chunk  49 R [6.136309029419059, 6.1521832288030724]: ok 16 steps, 0 fails, 190499 s 
+  chunk  71 R [6.454068763140952, 6.46636470224646]: ok 13 steps, 0 fails, 190613 s 
+  chunk  89 R [6.646696859314243, 6.656187437157873]: ok 10 steps, 0 fails, 190811 s 
+  chunk  88 R [6.637124013203575, 6.646696859314243]: ok 10 steps, 0 fails, 190854 s 
+  chunk  44 R [6.054909641590483, 6.0714716390320955]: ok 17 steps, 0 fails, 191156 s 
+  chunk   9 c [0.3502539374004616, 0.37756058794182884]: ok 28 steps, 0 fails, 191185 s 
+  chunk   6 c [0.2678294864754908, 0.2953891638339528]: ok 28 steps, 0 fails, 191733 s 
+  chunk  14 c [0.48481839744225874, 0.5109090956448618]: ok 27 steps, 0 fails, 192256 s 
+  chunk  42 R [6.021335754537819, 6.038199037100108]: ok 17 steps, 0 fails, 192666 s 
+  chunk  30 c [0.8722881299391768, 0.8942468210754]: ok 22 steps, 0 fails, 192975 s 
+  chunk  70 R [6.441509874836816, 6.454068763140952]: ok 13 steps, 0 fails, 193415 s 
+  chunk  12 c [0.4317642384061782, 0.4584400214738108]: ok 27 steps, 0 fails, 193962 s 
+  chunk  22 c [0.6862062420275555, 0.7102906874452679]: ok 25 steps, 0 fails, 195223 s 
+  chunk  62 R [6.332354950395395, 6.346525469685809]: ok 15 steps, 0 fails, 195256 s 
+  chunk  15 c [0.5109090956448618, 0.5367213300588513]: ok 26 steps, 0 fails, 195262 s 
+  chunk  29 c [0.850017963238731, 0.8722881299391768]: ok 23 steps, 0 fails, 195269 s 
+  chunk  37 c [1.0201517132716595, 1.0403525694740654]: ok 21 steps, 0 fails, 195378 s 
+  chunk  86 R [6.6177227093890965, 6.627466719478605]: ok 10 steps, 0 fails, 195615 s 
+  chunk  91 R [6.665597836494727, 6.67493004756179]: ok 10 steps, 0 fails, 195879 s 
+  chunk  18 c [0.5875448717617079, 0.6125723320162637]: ok 26 steps, 0 fails, 197367 s 
+  chunk  45 R [6.0714716390320955, 6.0878889257494455]: ok 17 steps, 0 fails, 197427 s 
+  chunk  80 R [6.556891125711425, 6.567385090435344]: ok 11 steps, 0 fails, 197873 s 
+  chunk  13 c [0.4584400214738108, 0.48481839744225874]: ok 27 steps, 0 fails, 198396 s 
+  chunk  46 R [6.0878889257494455, 6.1041652310405725]: ok 17 steps, 0 fails, 198578 s 
+  chunk  53 R [6.199052482881095, 6.214419602906]: ok 16 steps, 0 fails, 198613 s 
+  chunk  59 R [6.289115043781131, 6.30365287160334]: ok 15 steps, 0 fails, 198616 s 
+  chunk  60 R [6.30365287160334, 6.318065105361119]: ok 15 steps, 0 fails, 199042 s 
+  chunk  90 R [6.656187437157873, 6.665597836494727]: ok 10 steps, 0 fails, 199193 s 
+  chunk  83 R [6.587915117226729, 6.597964031318946]: ok 11 steps, 0 fails, 199764 s 
+  chunk  35 c [0.9792088962266443, 0.9997851603065576]: ok 21 steps, 0 fails, 199766 s 
+  chunk  63 R [6.346525469685809, 6.360579606117159]: ok 15 steps, 0 fails, 199836 s 
+  chunk  19 c [0.6125723320162637, 0.6373536895203078]: ok 25 steps, 0 fails, 200705 s 
+  chunk  92 R [6.67493004756179, 6.684185995266186]: ok 10 steps, 0 fails, 201135 s 
+  chunk  26 c [0.7812500121780802, 0.8044875913287407]: ok 24 steps, 0 fails, 201171 s 
+  chunk  82 R [6.577724207065335, 6.587915117226729]: ok 11 steps, 0 fails, 201586 s 
+  chunk  81 R [6.567385090435344, 6.577724207065335]: ok 11 steps, 0 fails, 201610 s 
+  chunk  38 c [1.0403525694740654, 1.0603917117777515]: ok 21 steps, 0 fails, 211472 s 
+  chunk  40 c [1.0802729648437526, 1.1]: ok 25 steps, 4 fails, 229327 s 
+  chunk  95 R [6.702479022311637, 6.711571531893679]: ok 19 steps, 8 fails, 329743 s 
+branch identity: the start at R5, 1717 shared end points, the u-c switch, the c-R switch (R-step 0), the R6 box
+
+certified: the input {ring c, ring a, ring R} satisfies KKT for every u = c^2 in [0, 0.010000000000000002], c in [0.1, 1.1] (R from R5 to R(c_R)) and R in [6.004315530951217, 6.711621531893723] (conditional, i.e. only up to R6, beyond 6.711571531893679); steps 1720, 337788 s
+# {"status": "complete", "run_id": "63fcec7cecd74d0eb6db1438320a1161", "R6": "[6.71162153189372253703276400574 +/- 2.21e-30]", "q_R6": "[0.2520571796117550549713029 +/- 4.87e-26]", "a_R6": "[3.905028570143775682991227 +/- 8.85e-25]", "p_R6": "[0.0931536829718354007568158 +/- 7.15e-26]", "c_R6": "[1.640945414750843369386183 +/- 5.79e-25]", "X": "[6.7116 +/- 7.16e-5]", "Xbox": [["76179292064804146848247*2^-78", "76179924161142242222583*2^-78"], ["295052026469391911069967*2^-76", "295059206628059020503311*2^-76"], ["450454250608251997291357*2^-82", "450472889686527499338589*2^-82"], ["991872550692076890318221*2^-79", "991908729778454036964749*2^-79"]], "R_cond": 6.711571531893679, "root_up": 6.711621531893723, "c_switch": 0.1, "c_R": 1.1, "gaps": null, "n_u": 1, "n_c": 40, "n_r": 55, "u_end": 0.010000000000000002, "R_start": 6.004315530951217, "R_end": 6.711621531893723}
