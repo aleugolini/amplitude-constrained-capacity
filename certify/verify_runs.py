@@ -17,8 +17,18 @@ For every run:
      solution must lie in the saved solution box of the step (four-, five-, six-point), or the point root
      p0(R) in the saved bracket (quadrature (R2, R3]), whose R2 prerequisite and R3 transition are replayed.
 
+Mode tslopes (the certified transition slopes E' > 0 of T1, verify_tslopes): every certificate
+transition_slopes_quad_<tag>_<attempt> complete, its sources either the current files or recorded versions
+in the history of HEAD, its table and regression references unchanged; every transition of the table proved
+exactly once, with E' > 0, beta < 1 and negative KKT cell bounds; a fresh replay of R2 and R3.
+
+Mode segments (verify_segments): at every step of the scalar Krawczyk drivers (four- to eight-point), the recorded
+center with the claimed parameter ball is a feasible input (masses >= 0, points in [-A, A]), checked at the two exact
+ends of the ball; the ternary brackets lie in [0, 1]. The bounds of kkt_arb hold at feasible inputs only, and the
+mean value segments of the parametric Krawczyk test run from that center (Paper A, Sec. IV-B).
+
 Run: .venv/bin/python certify/verify_runs.py [ternary|four|five|six|qtwo|all|qring|qring_quick|seven|seven_quick|
-     qthree|qthree_quick|qthreering|qthreering_quick|eight|qfour]
+     qthree|qthree_quick|qthreering|qthreering_quick|eight|qfour|tslopes|segments]
 
 Every mode runs in a fresh process (python -I -B, no PYTHON* variables) on a copy of this folder without
 bytecode caches (snapshot()), so that the code that runs is the code whose sha256 is checked: no module of
@@ -27,7 +37,8 @@ whose current version differs from the fingerprint of the mode's run is replaced
 from the git history of HEAD, when there is one and the source is stageable() (a flat file name of this
 folder, not a standard-library name, and not one of PROTECTED: the checker verify_runs.py and its helper
 certio.py always stay the current ones). A changed data entry is never replaced: it fails provenance. The
-launching process imports no certify module.
+launching process imports no certify module. The copy also holds docs/tables (the transition table of
+tslopes), and the mode's process is told the launcher's checkout (ACC_VERIFY_REPO) for read-only git queries.
 """
 import hashlib
 import gzip
@@ -149,18 +160,18 @@ def _file_sha(path):
     return _sha(open(path, "rb").read()) if os.path.exists(path) else None
 
 
-def _recorded_version(src, h):
+def _recorded_version(src, h, repo=REPO):
     """(commit, bytes) of the most recent version of certify/<src> whose sha256 is h, among the commits reachable
     from HEAD that touch the file (git log --full-history, so that versions on merged branches are found;
     unmerged branches are not searched), or None (not a git checkout, or no such version)."""
     rel = f"certify/{src}"
     try:
-        log = subprocess.run(["git", "log", "--full-history", "--format=%H", "HEAD", "--", rel], cwd=REPO,
+        log = subprocess.run(["git", "log", "--full-history", "--format=%H", "HEAD", "--", rel], cwd=repo,
                              capture_output=True, check=True, text=True).stdout.split()
     except (OSError, subprocess.CalledProcessError):
         return None
     for c in log:
-        r = subprocess.run(["git", "show", f"{c}:{rel}"], cwd=REPO, capture_output=True)
+        r = subprocess.run(["git", "show", f"{c}:{rel}"], cwd=repo, capture_output=True)
         if r.returncode == 0 and _sha(r.stdout) == h:
             return c, r.stdout
     return None
@@ -211,6 +222,9 @@ def snapshot(k):
     with tempfile.TemporaryDirectory(prefix="verify_snapshot_") as tmp:
         tdir = os.path.join(tmp, "certify")
         shutil.copytree(HERE, tdir, ignore=shutil.ignore_patterns("__pycache__", "*.partial.*", "*.log"))
+        tables = os.path.join(REPO, "docs", "tables")
+        if os.path.isdir(tables):           # data read by drivers as ../docs/tables (tslopes)
+            shutil.copytree(tables, os.path.join(tmp, "docs", "tables"))
         for src, (h, c, b) in staged.items():
             dest = os.path.realpath(os.path.join(tdir, src))
             if not stageable(src) or os.path.dirname(dest) != os.path.realpath(tdir):
@@ -227,6 +241,7 @@ def snapshot(k):
             return None
         env = {key: v for key, v in os.environ.items() if not key.startswith("PYTHON")}
         env["ACC_VERIFY_CHILD"] = "1"
+        env["ACC_VERIFY_REPO"] = REPO       # read-only git queries of the mode's process (tslopes)
         r = subprocess.run([sys.executable, "-I", "-B", os.path.join(tdir, "verify_runs.py"), k], cwd=tmp, env=env)
     return r.returncode
 
@@ -1365,6 +1380,194 @@ def verify_qfour(name="quadrature_four_component_birth"):
     sampled_roots(name, steps, solve, n=1)
 
 
+TSLOPES = "transition_slopes_quad"
+
+
+def verify_tslopes(replay=("R2", "R3"), replay_prec=128):
+    """Certified slopes E' > 0 of the quadrature ring transitions, one transition at a time: the certificates
+    transition_slopes_quad_<tag>_<attempt> (one or more transitions each). Per certificate: status complete with
+    every transition proved, the run_id of the step file in the text log, every source fingerprint equal to the
+    current file or to a recorded version in the history of HEAD (the commit is named), the transition table and the
+    regression references unchanged. Per transition: in the table, of its
+    kind and size, at one of the run's precisions, E' > 0, beta < 1 for the verified linear solve, a negative worst
+    KKT cell bound, R* within 1e-6 of the table, and E' overlapping the certified slopes of R2-R6. Coverage: every
+    transition of the table proved exactly once. Then a fresh replay (current driver, this machine) of `replay` at
+    replay_prec bits, whose R* and E' must overlap the certified ones."""
+    import transition_slopes_quad as T
+    from multiprocessing import Pool
+    names = sorted(f[:-len("_steps.json")] for f in os.listdir(HERE)
+                   if f.startswith(TSLOPES + "_") and f.endswith("_steps.json"))
+    check("tslopes: certificates present", bool(names), f"{len(names)} files")
+    if not names:
+        return
+    table_sha = _file_sha(T.TABLE)
+    recs = {r["name"]: r for r in T.load_transitions()}
+    repo = os.environ.get("ACC_VERIFY_REPO", REPO)
+    reg, _ = T.load_regression()
+    known, seen, cert = {}, {}, {}
+    ctx.prec = 192
+    for name in names:
+        meta, steps, txt = load(name)
+        n = len(steps)
+        check(f"{name}: status complete, {n} of {n} transitions proved",
+              meta.get("status") == "complete" and n > 0 and meta.get("transitions") == n
+              and meta.get("proved") == n and meta.get("failed") == []
+              and all(s.get("status") == "proved" for s in steps))
+        check(f"{name}: text log and step file from the same run", meta.get("run_id", "?") in txt, meta.get("run_id"))
+        only = meta.get("only")
+        check(f"{name}: the steps are the selection of the run",
+              only is None or sorted(only) == sorted(s.get("name") for s in steps))
+        bad = []
+        for src, h in meta["sources_sha256"].items():
+            if _file_sha(os.path.join(HERE, src)) == h:
+                continue
+            if (src, h) not in known:
+                rv = _recorded_version(src, h, repo) if stageable(src) else None
+                known[(src, h)] = rv[0][:12] if rv else None
+            if known[(src, h)] is None:
+                bad.append(src)
+        old = sorted({f"{src} at {known[(src, h)]}" for src, h in meta["sources_sha256"].items()
+                      if known.get((src, h))})
+        check(f"{name}: sources current or recorded in the history of HEAD", not bad,
+              f"not found: {bad}" if bad else (f"recorded versions: {', '.join(old)}" if old else "all current"))
+        check(f"{name}: transition table unchanged since the run", meta.get("table_sha256") == table_sha)
+        regd = meta.get("regression") or {}
+        check(f"{name}: regression references unchanged since the run",
+              sorted(regd) == sorted(T.REGRESSION)
+              and all(_file_sha(os.path.join(HERE, f)) == v.get("sha256") for f, v in regd.items()))
+        for s in steps:
+            nm = s.get("name")
+            r = recs.get(nm)
+            seen[nm] = seen.get(nm, 0) + 1
+            cert[nm] = s
+            if r is None:
+                check(f"{name}: {nm} is a transition of the table", False)
+                continue
+            Ep, R = arb(s["Eprime"]), arb(s["R"])
+            ok = (s.get("kind") == r["kind"] and s.get("n") == r["n"] and s.get("prec") in meta.get("precs", [])
+                  and bool(Ep > 0) and bool(arb(s["beta"]) < 1) and s["worst_cell_bound"] < 0
+                  and bool(abs(R - arb(r["R"])) < arb("1e-6")))
+            check(f"{name}: {nm} ({r['kind']}): E' > 0, beta < 1, KKT cells negative, R* at the table's", ok,
+                  f"E' = {s['Eprime']}, worst cell {s['worst_cell_bound']:.2e}")
+            if nm in reg:
+                ctx.prec = T.REG_PREC
+                check(f"{name}: {nm} E' overlaps the certified slope", bool(arb(s["Eprime"]).overlaps(arb(reg[nm]))),
+                      reg[nm][:30])
+                ctx.prec = 192
+    missing = sorted(set(recs) - set(seen), key=lambda x: int(x[1:]))
+    twice = sorted((k for k, v in seen.items() if v > 1), key=lambda x: int(x[1:]))
+    check("tslopes: every transition of the table proved exactly once", not missing and not twice,
+          f"{len(recs)} transitions ({min(recs, key=lambda x: int(x[1:]))}..{max(recs, key=lambda x: int(x[1:]))})"
+          + (f"; missing {missing}" if missing else "") + (f"; repeated {twice}" if twice else ""))
+    with Pool(min(8, os.cpu_count() or 1)) as pool:
+        for nm in replay:
+            if nm not in cert:
+                check(f"tslopes: replay of {nm}", False, "no certificate")
+                continue
+            try:
+                info, Ep = T.certify_transition(recs[nm], pool, replay_prec)
+            except Exception as e:
+                check(f"tslopes: replay of {nm}", False, f"{type(e).__name__}: {e}")
+                continue
+            ctx.prec = replay_prec
+            ok = bool(Ep.overlaps(arb(cert[nm]["Eprime"]))) and bool(arb(info["R"]).overlaps(arb(cert[nm]["R"])))
+            check(f"tslopes: fresh replay of {nm} at {replay_prec} bits overlaps its certificate (R*, E')", ok,
+                  f"E' = {info['Eprime'][:28]}, {info['time']:.0f} s")
+
+
+# --- feasibility of the parameter segments of the scalar Krawczyk steps (review of Paper A, Sec. IV-B) ------------
+# The bounds of kkt_arb.GaussMix enclose the exact quantity at the feasible realizations of a ball (masses >= 0,
+# points in [-A, A]). In the parametric Krawczyk test of a step, dF/dlambda(z~, Lambda) is used along the parameter
+# segment {z~} x [lambda_m, lambda], lambda in the claimed ball Lambda = [lo, hi]; the Jacobian on the box is used
+# along segments from z~ inside the slice of fixed lambda, whose feasible part is convex in the chart of the
+# unknowns (points, masses, A: linear constraints; u = b^2 is only ever the parameter). Both need z~ x Lambda
+# feasible, which is checked here for every step, from the recorded center (the binary64 rounding of the exact
+# center, whence the ball of 2^-52 relative radius) and the exact claimed ends lo, hi. The quadrature drivers are
+# not concerned: their mixture classes check their domain on the whole ball, signed masses included.
+SEG_RUNS = {
+    # name: (unknowns by mode, parameter by mode): maps (lambda, z) -> (A, points, masses)
+    "four_point_continuation": "four", "five_point_continuation": "five", "six_point_continuation": "six",
+    "seven_point_continuation": "seven", "eight_point_birth": "eight"}
+
+
+def _seg_input(kind, mode, lam, z):
+    """(A, inner points, masses) of the scalar input with parameter lam (a ball) and unknowns z (balls)."""
+    if kind == "four":                                   # (A, q), parameter a (or u = a^2)
+        A, q = z
+        return A, [lam], [(1 - q) / 2, q / 2]
+    if kind == "five":                                   # mix5(A, a, q, p): p0 = p
+        A, a, q, p = (z[0], z[1], z[2], lam) if mode == "p" else (lam, z[0], z[1], z[2])
+        return A, [a], [(1 - q - p) / 2, q / 2, p]
+    if kind == "six":                                    # mix6(A, a, b, q, p), parameter b (or u = b^2)
+        A, a, q, p = z
+        return A, [a, lam], [(1 - q - p) / 2, q / 2, p / 2]
+    if kind == "seven":                                  # mix7(A, a, b, q, p, p0)
+        A, a, b, q, p, p0 = (*z, lam) if mode == "p" else (lam, *z)
+        return A, [a, b], [(1 - q - p - p0) / 2, q / 2, p / 2, p0]
+    if kind == "eight":                                  # mix8(A, a, b, c, q, p, s), parameter c (u = c^2)
+        A, a, b, q, p, s = z
+        return A, [a, b, lam], [(1 - q - p - s) / 2, q / 2, p / 2, s / 2]
+    raise ValueError(kind)
+
+
+def _seg_center(s, kind):
+    zm = s["z_mid"] if kind != "four" else [s["A_mid"], s["q_mid"]]
+    if isinstance(zm, str):
+        zm = json.loads(zm)
+    return [arb(x) + arb(0, abs(x) * 2.0 ** -52) for x in zm]
+
+
+def _seg_ends(s):
+    """Balls containing the claimed ends lo, hi (exact dyadic intervals when recorded, else the decimal balls)."""
+    if "lo_iv" in s:
+        return (_dyadic(s["lo_iv"][0]).union(_dyadic(s["lo_iv"][1])),
+                _dyadic(s["hi_iv"][0]).union(_dyadic(s["hi_iv"][1])))
+    return arb(s["lo_exact"]), arb(s["hi_exact"])
+
+
+def verify_segments():
+    ctx.prec = 128
+    for name, kind in SEG_RUNS.items():
+        try:
+            d = read_steps(name)
+        except Exception as e:
+            check(f"segments: {name} step file readable", False, f"{type(e).__name__}: {e}")
+            continue
+        meta, steps = d["meta"], d["steps"]
+        check(f"segments: {name} complete", meta.get("status") == "complete", meta.get("status"))
+        bad, mmin, xmin = [], None, None
+        for i, s in enumerate(steps):
+            # the masses and points are affine in the parameter (in b = sqrt(u), increasing in u), and the
+            # constraints are linear in them: feasibility at the two ends gives it on [lo, hi] (a ball hull of
+            # the two ends would reach below lo by the rounding of its radius)
+            mode = s.get("mode")
+            lo, hi = _seg_ends(s)
+            z = _seg_center(s, kind)
+            if not lo >= 0:                                        # a point, a mass, u, or A: nonnegative
+                bad.append(i)
+                continue
+            for lam in (lo, hi):
+                lam = lam.sqrt() if mode == "u" else lam
+                A, xs, ps = _seg_input(kind, mode, lam, z)
+                m = min(arb(p.lower()) for p in ps)
+                x = min(arb(A.lower()) - arb(abs(v).upper()) for v in xs)
+                if not (m >= 0 and x >= 0):
+                    bad.append(i)
+                mmin = m if mmin is None or m < mmin else mmin
+                xmin = x if xmin is None or x < xmin else xmin
+        check(f"segments: {name}: center x parameter ball feasible at every step", not bad,
+              f"{len(steps)} steps, smallest mass {float(mmin.mid()):.3g}, smallest A - |x| {float(xmin.mid()):.3g}"
+              + (f"; failing steps {sorted(set(bad))[:10]}" if bad else ""))
+    # ternary: the monotone bracket [p_-, p_+] of p0 on each A-ball is a box of feasible inputs iff 0 <= p_- and
+    # p_+ <= 1 (points -A, 0, A)
+    try:
+        steps = read_steps("ternary_continuation")["steps"]
+        ok = all(s["p_lo"] >= 0 and s["p_hi"] <= 1 for s in steps)
+        check("segments: ternary_continuation: brackets within [0, 1]", ok, f"{len(steps)} steps")
+    except Exception as e:
+        check("segments: ternary_continuation step file readable", False, f"{type(e).__name__}: {e}")
+
+
 RUNS = {"ternary": verify_ternary, "four": verify_four, "five": verify_five, "six": verify_six, "qtwo": verify_qtwo}
 # optional modes, not in "all": expensive (a fresh replay of the transition), or their artifacts may be missing
 EXTRA = {"qring": verify_qring, "qring_quick": lambda: verify_qring("quadrature_two_ring_quick", quick=True),
@@ -1372,7 +1575,7 @@ EXTRA = {"qring": verify_qring, "qring_quick": lambda: verify_qring("quadrature_
          "qthree": verify_qthree, "qthree_quick": lambda: verify_qthree("quadrature_three_component_quick", quick=True),
          "qthreering": verify_qthreering,
          "qthreering_quick": lambda: verify_qthreering("quadrature_three_ring_quick", quick=True),
-         "eight": verify_eight, "qfour": verify_qfour}
+         "eight": verify_eight, "qfour": verify_qfour, "tslopes": verify_tslopes, "segments": verify_segments}
 
 
 # the run checked by each mode (for the sources staged in its snapshot)
@@ -1382,7 +1585,10 @@ MODE_RUN = {"ternary": "ternary_continuation", "four": "four_point_continuation"
             "seven_quick": "seven_point_continuation_quick", "qthree": "quadrature_three_component",
             "qthree_quick": "quadrature_three_component_quick", "qthreering": "quadrature_three_ring",
             "qthreering_quick": "quadrature_three_ring_quick", "eight": "eight_point_birth",
-            "qfour": "quadrature_four_component_birth"}
+            "qfour": "quadrature_four_component_birth",
+            "segments": "segments",     # data of several runs, no step file of this name: nothing staged
+            "tslopes": TSLOPES}     # several certificates, no step file of this name: nothing staged, the current
+                                    # driver runs; older fingerprints are checked against the history instead
 
 
 def run_mode(k):

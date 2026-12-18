@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, the certificates or the results they establish, please cite the paper below."
 title: "Capacity-achieving inputs of peak-limited Gaussian channels: code and certificates"
 type: software
-version: "1.0"
+version: "1.1"
 repository-code: "https://github.com/aleugolini/amplitude-constrained-capacity"
 authors:
   - family-names: Ugolini

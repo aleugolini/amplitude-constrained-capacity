@@ -6,8 +6,17 @@ the decimal truncation that all the points of its ball share (computed from the 
 R6 is written only if certify/quadrature_three_ring.txt exists (then it must be a complete run of
 quadrature_three_ring); without it the table is that of R2..R5, and a note says so on the terminal.
 
+The rows R7..R35 come from the slope certificates certify/transition_slopes_quad_<tag>_<attempt> (T1): the
+Krawczyk box of (ring radii, masses [, p0], R) of each transition, whose point satisfies the KKT conditions at R
+(so it is the capacity-achieving input) and the transition equation E = 0. Every transition of the numerical
+table from R7 on must be proved exactly once by a complete certificate; their full checks are
+certify/verify_runs.py tslopes. The numbering is that of the numerical table: the certificates do not exclude
+another transition between two listed ones.
+
 Run: .venv/bin/python tools/certified_transitions_table.py   (writes docs/tables/caid_transitions_certified.txt)
 """
+import glob
+import json
 import math
 import os
 import re
@@ -17,7 +26,7 @@ from fractions import Fraction
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "certify"))
 from flint import arb, ctx  # noqa: E402
-from certio import read_prerequisite, check_prerequisite, require  # noqa: E402
+from certio import read_prerequisite, check_prerequisite, require, _dyadic  # noqa: E402
 
 ctx.prec = 256
 
@@ -58,6 +67,34 @@ def cert(fname, producer, keys):
     return check_prerequisite(read_prerequisite(fname), producer, keys)
 
 
+def slope_rows(first=7):
+    """(name, kind, R, [(radius, probability)]) of the transitions R<first>.. from the slope certificates."""
+    found = {}
+    for f in sorted(glob.glob(os.path.join(HERE, "..", "certify", "transition_slopes_quad_*_steps.json"))):
+        d = json.load(open(f))
+        meta = d["meta"]
+        require(meta.get("status") == "complete" and meta.get("failed") == [], f"{os.path.basename(f)} complete")
+        txt = open(f[:-len("_steps.json")] + ".txt").read()
+        require(meta.get("run_id", "?") in txt, f"{os.path.basename(f)}: text log of the same run")
+        for st in d["steps"]:
+            require(st.get("status") == "proved", f"{os.path.basename(f)}: {st.get('name')} proved")
+            if int(st["name"][1:]) >= first:
+                require(st["name"] not in found, f"{st['name']} certified once")
+                found[st["name"]] = st
+    rows = []
+    for name in sorted(found, key=lambda x: int(x[1:])):
+        st = found[name]
+        n, opening = st["n"], st["kind"] == "opening"
+        K = [_dyadic(a).union(_dyadic(b)) for a, b in st["K_iv"]]
+        require(len(K) == 2 * n + int(opening) + 1, f"{name}: box dimension")
+        rs, ms, R = K[:n], K[n:2 * n], K[-1]
+        p0 = K[2 * n] if opening else arb(0)
+        aw = ([(arb(0), p0)] if opening else []) + list(zip(rs, ms)) + [(R, 1 - sum(ms, arb(0)) - p0)]
+        kind = "the mass at 0 opens into a ring" if opening else "a mass appears at 0"
+        rows.append((name, kind, R, aw))
+    return rows
+
+
 def main():
     rows = []
     t = cert("ternary_continuation.txt", "ternary_continuation", ("A1", "A2", "p0_A2"))
@@ -94,6 +131,7 @@ def main():
         r6 = check_prerequisite(pre, "quadrature_three_ring", ("R6", "q_R6", "a_R6", "p_R6", "c_R6"))
         qrows.append(("R6", "a mass appears at 0", r6["R6"],
                       [(r6["c_R6"], r6["p_R6"]), (r6["a_R6"], r6["q_R6"]), (r6["R6"], 1 - r6["q_R6"] - r6["p_R6"])]))
+    srows = slope_rows()
 
     def fmt(x):
         x = arb(x)
@@ -116,10 +154,18 @@ def main():
                 fh.write(f"    {fmt(x):>32} : {fmt(q)}\n")
         fh.write("#\n# Quadrature (complex) channel, unit noise variance per real dimension, ring radius R (peak SNR\n"
                  "# R^2/2). In the normalization of peak_cap_stable.m (total noise power 1) the radius is R/sqrt(2).\n")
-        for name, kind, Rv, aw in qrows:
-            fh.write(f"{name} = {fmt(Rv)}  ({kind}; peak SNR {10 * math.log10(float(Rv) ** 2 / 2):.4f} dB)\n")
-            for x, q in aw:
-                fh.write(f"    {fmt(x):>32} : {fmt(q)}\n")
+        def qwrite(rows_):
+            for name, kind, Rv, aw in rows_:
+                fh.write(f"{name} = {fmt(Rv)}  ({kind}; peak SNR {10 * math.log10(float(Rv) ** 2 / 2):.4f} dB)\n")
+                for x, q in aw:
+                    fh.write(f"    {fmt(x):>32} : {fmt(q)}\n")
+        qwrite(qrows)
+        if srows:
+            fh.write("#\n# R7 on: from the slope certificates transition_slopes_quad_* (T1), the Krawczyk box of each\n"
+                     "# transition (KKT conditions at R and the transition equation E = 0, with E' > 0). Numbered as in\n"
+                     "# docs/tables/quadrature_rings_matlab_transitions.txt: another transition between two listed ones is\n"
+                     "# not excluded.\n")
+            qwrite(srows)
     print(open(out).read())
 
 

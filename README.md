@@ -49,6 +49,7 @@ The entry will be updated with the journal reference.
 | `certify/eight_point_birth.py` | real channel, the eight-point branch just above A6 |
 | `certify/quadrature_single_ring.py`, `quadrature_two_point.py`, `quadrature_two_ring.py`, `quadrature_three_component.py`, `quadrature_three_ring.py` | quadrature channel, from the single ring to the input {three rings}, and the transitions R2 to R6 |
 | `certify/quadrature_four_component_birth.py` | quadrature channel, the input {origin, three rings} just above R6 |
+| `certify/transition_slopes_quad.py` | quadrature channel, the transitions R7 to R35 one by one (R2 to R6 again, as a regression): the input at the transition, the KKT conditions there and the transversality derivative E' > 0 |
 | `certify/normal_form_enclosures.py`, `normal_form_enclosures_quadrature.py`, `normal_form_enclosures_quadrature_R5.py`, `normal_form_enclosures_quadrature_R6.py` | enclosures of the normal-form constants at A1 to A6 and at R2 to R6 |
 | `certify/*.txt`, `certify/*_steps.json[.gz]` | the certificates: logs with the claims, and the certified boxes of every step |
 | `certify/capacity_gap.py`, `ring_mix_arb.py` | upper bounds on the capacity, C <= I(P) + eps, at the inputs P of the floating-point continuation |
@@ -59,7 +60,7 @@ The entry will be updated with the journal reference.
 | `certify/verify_pointwise_support_real.py`, `verify_pointwise_support_quad.py` | checks of these drivers against finite differences and, for the scalar channel, of the saved records (see Pointwise support) |
 | `certify/verify_runs.py` | independent checks of the saved certificates (see below) |
 | `certify/verify_six_point.py`, `verify_seven_point.py` | derivatives of the six- and seven-point drivers against finite differences, at 128 bits |
-| `tools/certified_transitions_table.py` | the table of certified transitions, with certified decimal prefixes only |
+| `tools/certified_transitions_table.py` | the table of certified transitions, with certified decimal prefixes only (R7 to R35 from the certificates of `transition_slopes_quad.py`) |
 | `docs/tables/caid_transitions_certified.txt` | its output |
 | `matlab/amp_*.m` | floating-point continuation of the real channel beyond A6 (up to A20) |
 | `matlab/amp_refine_check.m` | relocates A7 to A20 with 160, 240 and 320 Gauss-Hermite nodes and a looser Newton tolerance (Section VIII of the paper) |
@@ -80,11 +81,12 @@ The certificates are proofs only if the code that computed them is correct. The 
 | quadrature channel | `quadrature_single_ring.py` ... `quadrature_three_ring.py`, `quadrature_four_component_birth.py` | 5273 (4483) | yes |
 | normal-form constants | `normal_form_enclosures*.py` | 945 (812) | yes |
 | single amplitudes | `capacity_gap.py`, `merge_capacity_gap.py`, `pointwise_support_real.py`, `pointwise_support_quad.py` | 1845 (1589) | yes |
-| verifiers | `verify_*.py` | 3333 (2945) | no: checks of the saved certificates |
+| certified transitions | `transition_slopes_quad.py` | 710 (621) | yes |
+| verifiers | `verify_*.py` | 3539 (3119) | no: checks of the saved certificates |
 | floating point and tables | `matlab/*.m`, `tools/certified_transitions_table.py` | | no |
 
 The proof therefore rests on Arb (through python-flint 0.9.0), on the tail bounds of the integrals (Appendix B of the
-paper), and on about 13800 lines of Python. The verifiers re-check the bookkeeping, every link between steps, the
+paper), and on about 14600 lines of Python. The verifiers re-check the bookkeeping, every link between steps, the
 starts and ends of the ranges, and point solutions at sampled steps, but they do not re-prove the KKT inequality on
 every step. To review the code, read the shared routines first, then one driver of each channel (e.g.
 `four_point_continuation.py` and `quadrature_two_ring.py`) against Appendix B, with the table in "Where each check is
@@ -116,6 +118,7 @@ that produced it, so the files above must not be edited: a changed source no lon
 | Support of the CAID (number and enclosures of the mass points) at the 71 amplitudes of the capacity bounds | `certify/pointwise_support_real.txt` |
 | Support of the CAID (number and enclosures of the support radii) at the 44 values of P/N of the capacity bounds | `certify/pointwise_support_quad.txt` |
 | Floating-point ring transitions beyond R6 | `docs/tables/quadrature_rings_matlab_transitions.txt` |
+| Quadrature transitions R7 to R35, one by one: the input at each transition, the KKT conditions there and E' > 0 (also R2 to R6, against the normal-form certificates) | `certify/transition_slopes_quad_<tag>_202612151440.txt`, with `<tag>` = `small` (R2 to R10), `mid1` (R11 to R14), `mid2` (R15, R16), `mid3` (R17, R18), `mid4` (R19, R21), and `R20`, `R22`, ..., `R35` |
 
 The certified values, truncated to their certified decimal digits, are collected in
 `docs/tables/caid_transitions_certified.txt`. The last line of every log is a record with status
@@ -133,6 +136,8 @@ python certify/verify_runs.py qthree   # (R4, R5], with a replay of R5: about 30
 python certify/verify_runs.py qthreering   # (R5, R6], with a replay of R6: about 3 hours
 python certify/verify_runs.py eight    # eight-point branch above A6: about 2 minutes
 python certify/verify_runs.py qfour    # {origin, three rings} above R6: about 30 minutes
+python certify/verify_runs.py tslopes  # certified transitions R2 to R35, with a replay of R2 and R3: under a minute
+python certify/verify_runs.py segments # feasibility of the parameter segments of the scalar steps: a few seconds
 python tools/certified_transitions_table.py
 ```
 
@@ -143,6 +148,14 @@ unchanged), the link of the last steps to the Krawczyk box of the transition, an
 parameters, which must lie in the saved boxes (for the two branches above A6 and R6: the start from the
 transition, the shared end points and the end value; there is no transition to replay). For the seven-point range and for the quadrature
 transitions R4, R5 and R6, it also replays the proof of the transition and compares it with the saved one.
+For the certified transitions (`tslopes`), it checks every certificate `transition_slopes_quad_*` (status, sources,
+run identifier, the transition table and the normal-form certificates it compares with), that every transition of
+the table is proved exactly once, with E' > 0, a contraction factor below 1 in the linear solve and negative KKT
+bounds on every cell, and it replays R2 and R3, which must overlap the saved enclosures.
+The mode `segments` checks, at every step of the scalar ranges from four to eight points, that the recorded center
+of the Krawczyk box with the claimed parameter ball is a feasible input (masses >= 0, points in [-A, A]), at the two
+exact ends of the ball: the bounds of `kkt_arb.py` hold at feasible inputs, and the mean value segments of the
+parametric Krawczyk test start from that center (Section IV-B of the paper).
 These checks can expose errors in the bookkeeping or in the saved files; they do not replace a review of the
 code. Every line reports `[ok]` or `[FAIL]`, and the last line the number of failed checks.
 
@@ -178,6 +191,18 @@ the scalar ones:
 | First branch, {origin, ring} on (R_1, R_2] of the paper: the mass at the origin is enclosed by a monotone bracket (`F_p < 0`, `F < 0` at the upper end; at the lower end `p = 0` on the first ball, where `F(R, 0) > 0` for `R` above the transition), and the claim of the first ball is only for `R` above the transition | `quadrature_two_point.py`: `step` (360), the bracket signs (393), the recorded claim (369-371) |
 | Near the origin, when it is a support point: with `h` an upper bound of `psi(0) = g''(0)` and `M` an upper bound of `psi'(r)/r` on `[0, delta]`, either `h + max(M, 0) delta^2/2 < 0`, or `h <= 0` and `M < 0` (also when `psi(0) = 0` at an opening); on the last steps before an opening, `h <= 0` comes from the certified root of `H` (`h_root`) | `quadrature_three_component.py`: `step` (606); `quadrature_four_component_birth.py`: `step` (487); in `quadrature_two_point.py`, a direct enclosure of `psi` on pieces of `[0, delta]`, followed by `psi'(r)/r < 0` from `h <= 0` (`step`, 425) |
 
+The certified transitions of `transition_slopes_quad.py` (the last paragraph of Appendix B of the paper):
+
+| Appendix B of the paper | Code (`certify/transition_slopes_quad.py`) |
+|---|---|
+| Unknowns (z, R) and equations F = 0, E = 0 | `TLayout` (115), the rows in `TLayout.points` and `TLayout.assemble` |
+| Jacobian enclosure: finite differences plus second-derivative bounds | `bounds_A_T` (189), `bounds_B2_T` (206), with `pointwise_support_quad.jac_box` |
+| (i) point Krawczyk test, positive masses, ordered radii | `solve` (286), `krawczyk` (339), `TLayout.admissible` |
+| (ii) KKT checks with the margins delta_j | `transfer` (410), `sign_checks` (423): near R (445), around the inner rings, and the cells by `pointwise_support_quad.bridge_cells` (490) |
+| (iii) near the origin: g'' + delta_2 < 0 (appearance) or g'''' + delta_4 < 0 (opening) | `sign_checks` (452), with `pointwise_support_quad.concavity` and `concavity4` (400) |
+| (iv) E' > 0 by a verified solve of F_z x = -F_R | `verified_solve` (504), `slope` (527), `certify_transition` (547) |
+| R2 to R6 against the normal-form certificates | `load_regression` (586), `check_regression` (619) |
+
 ## Reproducing the certificates
 
 The drivers run from the root of the repository and write `<name>.partial.txt` while they run; they
@@ -208,6 +233,31 @@ Each run starts from the certificate of the previous transition and checks its S
 made in this order. The number of steps and the time of each run are in the last lines of its log. The
 seven-point, three-component and three-ring runs took about 17, 14 and 94 hours on 48, 96 and 96 processes; the
 eight-point branch about 4 hours on 8, the four-component branch about 7 hours on 12.
+
+The certified transitions (`--only` selects the transitions, `--prec` the precisions tried in turn; the logs record
+the options): R2 to R10 at 128 then 192 bits on 8 processes, R11 to R21 at 192 bits on 16, R22 to R35 at 192 then
+256 bits on 32, one run per certificate, e.g.
+
+```sh
+python certify/transition_slopes_quad.py --only R2,R3,R4,R5,R6,R7,R8,R9,R10 --prec 128,192 --workers 8 --tag _small
+python certify/transition_slopes_quad.py --only R35 --prec 192,256 --workers 32 --tag _R35
+```
+
+From about 2 minutes (R7) to 2.4 hours (R35) per transition; no transition needed 256 bits.
+
+## Certified transitions R7 to R35
+
+`transition_slopes_quad.py` certifies, one at a time, the transitions found by the floating-point continuation
+of the quadrature channel (`docs/tables/quadrature_rings_matlab_transitions.txt`, which gives the starting points).
+For each, it adds the radius R and the transition equation E = 0 (G_0 = 0 at an appearance, H = 0 at an opening) to
+the stationarity system of the branch before the transition, encloses a root by a point Krawczyk test, proves the
+KKT conditions of the input at the root, with R in a ball, and encloses the derivative E' of the transition function
+along the branch. So each R_k is a transition of the capacity-achieving input, with the support listed in
+`docs/tables/caid_transitions_certified.txt`, and E' > 0 there: the transition is forward transversal, and the normal
+form of Theorem 3 of the paper holds. The certificates do not exclude another transition between two listed ones,
+and they say nothing beyond R35. At R2 to R6 the run also compares E' with the normal-form certificates
+(`normal_form_enclosures_quadrature*.txt`) and stops if they disagree. In the paper, R7 to R35 are R^_6 to R^_34
+(Table VII).
 
 ## The three-ring range (R5, R6]
 
